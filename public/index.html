@@ -1,0 +1,3812 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.85, maximum-scale=3.0, user-scalable=yes">
+<title>ANURA — Fintech & Microcrédito · Moçambique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var saved = localStorage.getItem('anura_theme');
+  var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  if(theme === 'light') document.documentElement.setAttribute('data-theme','light');
+})();
+</script>
+<style>
+/* ═══════════════════════════════════════════════════════
+   ANURA FINTECH — Design System v4
+   Palette: Deep Teal + Gold Champagne + Cobalt Blue + Crimson
+═══════════════════════════════════════════════════════ */
+:root {
+  --bg:            #08100E;
+  --bg-card:       #0F1A17;
+  --bg-card2:      #141F1B;
+  --midnight:      #052E2B;
+  --emerald:       #0B5D3B;
+  --emerald-light: #0e7a4e;
+  --gold:          #C8A84B;
+  --gold-light:    #D9BC6A;
+  --gold-dim:      rgba(200,168,75,0.12);
+  --champagne:     #EDE0C4;
+  --ivory:         #F6F4EF;
+  --ivory-dim:     rgba(246,244,239,0.55);
+  --blue:          #2563EB;
+  --blue-light:    #3B82F6;
+  --blue-dim:      rgba(37,99,235,0.15);
+  --red:           #DC2626;
+  --red-light:     #EF4444;
+  --red-dim:       rgba(220,38,38,0.12);
+  --success:       #22C55E;
+  --danger:        #EF4444;
+  --border:        rgba(200,168,75,0.14);
+  --border-subtle: rgba(246,244,239,0.06);
+  --glass:         rgba(15,26,23,0.7);
+  --shadow:        0 4px 24px rgba(0,0,0,0.35);
+  --shadow-gold:   0 0 40px rgba(200,168,75,0.12);
+  --ease:          cubic-bezier(0.22,1,0.36,1);
+  --r-sm:          6px;
+  --r-md:          10px;
+  --r-lg:          16px;
+}
+
+/* ── LIGHT THEME ─────────────────────────────────────────
+   White as primary background, green/gold kept as accent.
+   Same variable names so every existing rule repaints free.
+   Contrasts tuned to WCAG AA (4.5:1 body, 3:1 large text). */
+:root[data-theme="light"] {
+  --bg:            #F7F6F2;
+  --bg-card:       #FFFFFF;
+  --bg-card2:      #EEEBe4;
+  --midnight:      #E8E2D6;
+  --emerald:       #0B5D3B;
+  --emerald-light: #0e7a4e;
+  --gold:          #8C6620;
+  --gold-light:    #75541A;
+  --gold-dim:      rgba(140,102,32,0.12);
+  --champagne:     #5A4A28;
+  --ivory:         #111816;
+  --ivory-dim:     rgba(17,24,22,0.72);
+  --blue:          #1E50C8;
+  --blue-light:    #1740A8;
+  --blue-dim:      rgba(30,80,200,0.09);
+  --red:           #C41A1A;
+  --red-light:     #A81515;
+  --red-dim:       rgba(196,26,26,0.09);
+  --success:       #126030;
+  --danger:        #C41A1A;
+  --border:        rgba(140,102,32,0.28);
+  --border-subtle: rgba(17,24,22,0.10);
+  --glass:         rgba(255,255,255,0.88);
+  --shadow:        0 4px 24px rgba(0,0,0,0.10);
+  --shadow-gold:   0 0 32px rgba(140,102,32,0.12);
+}
+:root[data-theme="light"] body{background:var(--bg);}
+:root[data-theme="light"] #page-landing{
+  background:
+    radial-gradient(ellipse at 75% 10%,rgba(11,93,59,0.06) 0%,transparent 55%),
+    radial-gradient(ellipse at 5% 90%,rgba(30,80,200,0.05) 0%,transparent 45%),
+    var(--bg);
+}
+:root[data-theme="light"] #page-dashboard{
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(11,93,59,0.06) 0%,transparent 45%),
+    radial-gradient(ellipse at 90% 100%,rgba(30,80,200,0.04) 0%,transparent 40%),
+    var(--bg);
+}
+:root[data-theme="light"] nav{background:rgba(247,246,242,0.92);}
+:root[data-theme="light"] .mobile-menu{background:rgba(247,246,242,0.98);}
+:root[data-theme="light"] .notif-panel{box-shadow:0 8px 32px rgba(0,0,0,0.14);}
+:root[data-theme="light"] .horse-svg{filter:drop-shadow(0 0 24px rgba(140,102,32,0.18));}
+:root[data-theme="light"] .btn-ghost{color:var(--ivory);border-color:rgba(17,24,22,0.30);}
+:root[data-theme="light"] .btn-ghost:hover{border-color:rgba(17,24,22,0.60);}
+:root[data-theme="light"] .btn-primary,
+:root[data-theme="light"] .form-submit{color:#FFFFFF;}
+:root[data-theme="light"] .btn-primary:hover,
+:root[data-theme="light"] .form-submit:hover{background:var(--gold-light);}
+
+/* ══════════════════════════════════════════════════════
+   LIGHT MODE — CONTRASTE COMPLETO (WCAG AA)
+   Todos rgba(246,244,239,…) hardcoded substituídos por
+   tons escuros sobre fundo claro.
+══════════════════════════════════════════════════════ */
+
+/* ── Nav & menus ────────────────────────────────────── */
+:root[data-theme="light"] nav{border-bottom-color:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .btn-logout{color:rgba(17,24,22,0.65);border-color:rgba(17,24,22,0.20);}
+:root[data-theme="light"] .nav-user-name{color:rgba(17,24,22,0.70);}
+:root[data-theme="light"] .mobile-menu{border-bottom-color:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .dash-bottom-nav{background:rgba(247,246,242,0.97);border-top-color:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .dash-bnav-item{color:rgba(17,24,22,0.50);}
+
+/* ── Notificações ───────────────────────────────────── */
+:root[data-theme="light"] .notif-panel-header{color:rgba(17,24,22,0.70);}
+:root[data-theme="light"] .notif-item-title{color:var(--ivory);}
+:root[data-theme="light"] .notif-item-msg{color:rgba(17,24,22,0.70);}
+:root[data-theme="light"] .notif-item-time{color:rgba(17,24,22,0.52);}
+:root[data-theme="light"] .notif-empty{color:rgba(17,24,22,0.58);}
+:root[data-theme="light"] .notif-item:hover{background:rgba(140,102,32,0.05);}
+
+/* ── Textos gerais da landing ───────────────────────── */
+:root[data-theme="light"] .hero-stat-label{color:rgba(17,24,22,0.60);}
+:root[data-theme="light"] .section-title{color:var(--ivory);}
+:root[data-theme="light"] .offer-text{color:rgba(17,24,22,0.72);}
+:root[data-theme="light"] .hero-sub{color:rgba(17,24,22,0.70);}
+
+/* ── Cards de produtos / offer ──────────────────────── */
+:root[data-theme="light"] .product-card.featured{
+  background:linear-gradient(140deg,rgba(11,93,59,0.10) 0%,rgba(210,232,220,0.65) 100%);
+}
+:root[data-theme="light"] .product-card.blue-card{
+  background:linear-gradient(140deg,rgba(30,80,200,0.07) 0%,rgba(235,240,255,0.75) 100%);
+}
+:root[data-theme="light"] .product-card.red-card{
+  background:linear-gradient(140deg,rgba(196,26,26,0.06) 0%,rgba(255,242,242,0.75) 100%);
+}
+:root[data-theme="light"] .product-name{color:rgba(17,24,22,0.65);}
+:root[data-theme="light"] .product-features li{color:rgba(17,24,22,0.72);}
+:root[data-theme="light"] .product-apy span{opacity:0.65;}
+
+/* ── e-Mola card ────────────────────────────────────── */
+:root[data-theme="light"] .emola-hero-card{
+  background:linear-gradient(135deg,rgba(11,93,59,0.08) 0%,rgba(242,239,232,0.95) 100%);
+}
+
+/* ── Footer ─────────────────────────────────────────── */
+:root[data-theme="light"] footer{background:var(--midnight);}
+:root[data-theme="light"] .footer-desc{color:rgba(17,24,22,0.68);}
+:root[data-theme="light"] .footer-col-title{color:rgba(17,24,22,0.70);}
+:root[data-theme="light"] .footer-links a{color:rgba(17,24,22,0.65);}
+:root[data-theme="light"] .footer-bottom{
+  color:rgba(17,24,22,0.55);
+  border-top-color:rgba(140,102,32,0.14);
+}
+:root[data-theme="light"] .footer-badge{color:rgba(140,102,32,0.75);}
+
+/* ── Formulários ────────────────────────────────────── */
+:root[data-theme="light"] .form-label{color:rgba(17,24,22,0.72);}
+:root[data-theme="light"] .form-input,
+:root[data-theme="light"] .form-textarea,
+:root[data-theme="light"] .form-select{
+  background:rgba(17,24,22,0.04);
+  border-color:rgba(17,24,22,0.20);
+  color:var(--ivory);
+}
+:root[data-theme="light"] .form-input:focus,
+:root[data-theme="light"] .form-textarea:focus,
+:root[data-theme="light"] .form-select:focus{
+  border-color:rgba(140,102,32,0.55);
+  box-shadow:0 0 0 3px rgba(140,102,32,0.09);
+}
+:root[data-theme="light"] .form-input::placeholder,
+:root[data-theme="light"] .form-textarea::placeholder{color:rgba(17,24,22,0.42);}
+:root[data-theme="light"] .form-select option{background:#fff;color:#111816;}
+:root[data-theme="light"] .form-note{color:rgba(17,24,22,0.62);}
+:root[data-theme="light"] .file-upload-zone{
+  border-color:rgba(140,102,32,0.35);
+  background:rgba(140,102,32,0.03);
+}
+:root[data-theme="light"] .file-upload-text{color:rgba(17,24,22,0.65);}
+:root[data-theme="light"] .terms-body{
+  background:rgba(17,24,22,0.03);
+  border-color:rgba(17,24,22,0.12);
+  color:rgba(17,24,22,0.72);
+}
+
+/* ── Dashboard — tabs ───────────────────────────────── */
+:root[data-theme="light"] .dash-tabs{
+  background:rgba(11,93,59,0.06);
+  border-color:rgba(17,24,22,0.12);
+}
+:root[data-theme="light"] .dash-tab{color:rgba(17,24,22,0.60);}
+:root[data-theme="light"] .dash-tab:hover{
+  color:rgba(17,24,22,0.88);
+  background:rgba(17,24,22,0.05);
+}
+:root[data-theme="light"] .dash-tab.active{
+  color:#fff;
+  background:var(--gold);
+  box-shadow:0 2px 10px rgba(140,102,32,0.30);
+}
+
+/* ── Dashboard — cabeçalho ──────────────────────────── */
+:root[data-theme="light"] .dash-premium-header p{color:rgba(17,24,22,0.62);}
+
+/* ── Metric cards ───────────────────────────────────── */
+:root[data-theme="light"] .metric-label{color:rgba(17,24,22,0.62);}
+:root[data-theme="light"] .metric-value span{opacity:0.65;}
+:root[data-theme="light"] .metric-card.featured{
+  background:linear-gradient(135deg,rgba(11,93,59,0.10) 0%,rgba(210,232,220,0.45) 100%);
+}
+:root[data-theme="light"] .metric-card::before{opacity:0.35;}
+
+/* ── Charts ─────────────────────────────────────────── */
+:root[data-theme="light"] .chart-title{color:rgba(17,24,22,0.62);}
+:root[data-theme="light"] .chart-title strong{color:var(--ivory);}
+:root[data-theme="light"] .chart-legend{color:rgba(17,24,22,0.62);}
+:root[data-theme="light"] .chart-grid-line{stroke:rgba(17,24,22,0.08);}
+:root[data-theme="light"] .growth-item-label{color:rgba(17,24,22,0.70);}
+
+/* ── Dash panels / listas ───────────────────────────── */
+:root[data-theme="light"] .dash-panel-title{color:rgba(17,24,22,0.68);}
+:root[data-theme="light"] .dash-panel-title span{color:rgba(17,24,22,0.52);}
+:root[data-theme="light"] .progress-bar-wrap{background:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .tx-item{border-bottom-color:rgba(17,24,22,0.09);}
+:root[data-theme="light"] .tx-status{color:rgba(17,24,22,0.62);}
+
+/* ── Investimentos ──────────────────────────────────── */
+:root[data-theme="light"] .cycle-ring-bg{stroke:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .cycle-center-label{color:rgba(17,24,22,0.62);}
+:root[data-theme="light"] .cycle-bar-label{color:rgba(17,24,22,0.65);}
+:root[data-theme="light"] .invest-meta{color:rgba(17,24,22,0.65);}
+
+/* ── Crédito ────────────────────────────────────────── */
+:root[data-theme="light"] .credit-limit-card{
+  background:linear-gradient(135deg,rgba(140,102,32,0.10) 0%,rgba(238,228,205,0.55) 100%)!important;
+  border-color:rgba(140,102,32,0.35)!important;
+}
+:root[data-theme="light"] .credit-limit-label{color:rgba(140,102,32,0.85);}
+:root[data-theme="light"] .credit-limit-val span{color:rgba(17,24,22,0.52);}
+:root[data-theme="light"] .simulator-result{
+  background:rgba(11,93,59,0.07);
+  border-color:rgba(18,96,48,0.22);
+}
+:root[data-theme="light"] .simulator-result-row{
+  border-bottom-color:rgba(17,24,22,0.08);
+  color:var(--ivory);
+}
+
+/* ── Depósitos / operações ──────────────────────────── */
+:root[data-theme="light"] .deposit-stat-label{color:rgba(17,24,22,0.65);}
+:root[data-theme="light"] .locked-notice{color:rgba(17,24,22,0.70);}
+
+/* ── Empréstimos ────────────────────────────────────── */
+:root[data-theme="light"] .loan-meta-item{background:rgba(17,24,22,0.04);}
+:root[data-theme="light"] .loan-meta-key{color:rgba(17,24,22,0.62);}
+
+/* ── Parceiros ──────────────────────────────────────── */
+:root[data-theme="light"] .partner-card-label{color:rgba(17,24,22,0.65);}
+:root[data-theme="light"] .mission-progress-bar{background:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .mission-info{color:rgba(17,24,22,0.65);}
+:root[data-theme="light"] .missions-list-item{border-color:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .missions-list-item .m-num{color:rgba(17,24,22,0.58);}
+:root[data-theme="light"] .m-status.pending{
+  background:rgba(17,24,22,0.06);
+  color:rgba(17,24,22,0.65);
+}
+
+/* ── Admin ──────────────────────────────────────────── */
+:root[data-theme="light"] .admin-tabs{border-bottom-color:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .admin-tab{color:rgba(17,24,22,0.60);}
+:root[data-theme="light"] .admin-table th{color:rgba(17,24,22,0.62);border-bottom-color:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .admin-table td{color:var(--ivory);border-bottom-color:rgba(140,102,32,0.07);}
+:root[data-theme="light"] .admin-table tr:hover td{background:rgba(140,102,32,0.05);}
+:root[data-theme="light"] .dep-history-table th{color:rgba(17,24,22,0.62);border-bottom-color:rgba(17,24,22,0.12);}
+:root[data-theme="light"] .dep-history-table td{color:var(--ivory);border-bottom-color:rgba(140,102,32,0.05);}
+
+/* ── Skeleton ───────────────────────────────────────── */
+:root[data-theme="light"] .skeleton{
+  background:linear-gradient(90deg,
+    rgba(17,24,22,0.05) 25%,
+    rgba(17,24,22,0.10) 50%,
+    rgba(17,24,22,0.05) 75%);
+  background-size:200% 100%;
+}
+
+/* ── Spinner ────────────────────────────────────────── */
+:root[data-theme="light"] .spinner{
+  border-color:rgba(17,24,22,0.15);
+  border-top-color:var(--ivory);
+}
+
+/* ── Toast / Modal ──────────────────────────────────── */
+:root[data-theme="light"] #toast{border-color:rgba(17,24,22,0.14);}
+:root[data-theme="light"] .modal-sub{color:rgba(17,24,22,0.68);}
+:root[data-theme="light"] .modal-switch{color:rgba(17,24,22,0.68);}
+
+/* ── THEME TOGGLE ────────────────────────────────────── */
+.theme-toggle{
+  position:relative;background:transparent;border:1px solid var(--border-subtle);
+  width:36px;height:36px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ivory-dim);transition:border-color 0.2s,color 0.2s;
+  flex-shrink:0;
+}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold);}
+.theme-toggle svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.theme-toggle .icon-sun{display:none;}
+.theme-toggle .icon-moon{display:block;}
+:root[data-theme="light"] .theme-toggle .icon-sun{display:block;}
+:root[data-theme="light"] .theme-toggle .icon-moon{display:none;}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background:var(--bg);
+  color:var(--ivory);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:rgba(200,168,75,0.25);border-radius:3px;}
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 3rem;
+  backdrop-filter:blur(24px);
+  background:rgba(8,16,14,0.88);
+  border-bottom:1px solid var(--border-subtle);
+  transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 2px 24px rgba(0,0,0,0.4);}
+.nav-logo{
+  display:flex;align-items:center;gap:0.7rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;letter-spacing:0.12em;
+  color:var(--gold);text-decoration:none;cursor:pointer;
+}
+.nav-logo svg{width:34px;height:34px;display:block;flex-shrink:0;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{
+  font-size:0.82rem;font-weight:400;letter-spacing:0.05em;
+  color:var(--ivory-dim);text-decoration:none;
+  text-transform:uppercase;transition:color 0.2s;cursor:pointer;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold)!important;padding:0.5rem 1.2rem;
+  border-radius:var(--r-sm);font-size:0.8rem!important;
+  font-weight:500!important;letter-spacing:0.08em;
+  cursor:pointer;transition:background 0.2s,color 0.2s!important;
+}
+.nav-cta:hover{background:var(--gold)!important;color:var(--bg)!important;}
+.nav-user-area{display:flex;align-items:center;gap:0.75rem;}
+.nav-user-name{font-size:0.8rem;color:var(--ivory-dim);letter-spacing:0.03em;}
+.btn-logout{
+  background:transparent;border:1px solid var(--border-subtle);
+  color:rgba(246,244,239,0.4);padding:0.38rem 0.85rem;
+  border-radius:var(--r-sm);font-size:0.75rem;cursor:pointer;
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-logout:hover{border-color:var(--danger);color:var(--danger);}
+.nav-notif-btn{
+  position:relative;background:transparent;border:none;
+  padding:0.4rem;cursor:pointer;color:var(--ivory-dim);
+  transition:color 0.2s;
+}
+.nav-notif-btn:hover{color:var(--gold);}
+.nav-notif-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.notif-badge{
+  position:absolute;top:0;right:0;
+  background:var(--red);color:#fff;
+  font-size:0.6rem;font-weight:700;
+  min-width:16px;height:16px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 3px;
+}
+
+/* ── HAMBURGER (mobile) ──────────────────────────────── */
+.nav-hamburger{
+  display:none;background:transparent;border:none;
+  cursor:pointer;padding:0.4rem;color:var(--ivory);
+}
+.nav-hamburger svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;}
+.mobile-menu{
+  display:none;
+  position:fixed;top:60px;left:0;right:0;
+  background:rgba(8,16,14,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);z-index:199;
+  padding:1.5rem 2rem;flex-direction:column;gap:1.25rem;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-size:0.95rem;color:var(--ivory-dim);text-decoration:none;
+  letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;
+}
+
+/* ── NOTIF PANEL ─────────────────────────────────────── */
+.notif-panel{
+  position:fixed;top:60px;right:1.5rem;z-index:300;
+  width:320px;background:var(--bg-card);
+  border:1px solid var(--border);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);display:none;overflow:hidden;
+}
+.notif-panel.open{display:block;animation:dropIn 0.2s var(--ease);}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.notif-panel-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);
+  font-size:0.8rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--ivory-dim);
+}
+.notif-panel-header button{
+  background:transparent;border:none;color:var(--gold);
+  font-size:0.75rem;cursor:pointer;letter-spacing:0.04em;
+}
+.notif-list{max-height:340px;overflow-y:auto;}
+.notif-item{padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle);transition:background 0.15s;}
+.notif-item:hover{background:rgba(200,168,75,0.04);}
+.notif-item.unread{border-left:2px solid var(--gold);}
+.notif-item-title{font-size:0.82rem;font-weight:500;color:var(--ivory);margin-bottom:0.25rem;}
+.notif-item-msg{font-size:0.78rem;color:var(--ivory-dim);line-height:1.5;}
+.notif-item-time{font-size:0.7rem;color:rgba(246,244,239,0.3);margin-top:0.3rem;}
+.notif-empty{padding:2rem 1.25rem;text-align:center;font-size:0.82rem;color:rgba(246,244,239,0.45);}
+
+/* ── PAGES ───────────────────────────────────────────── */
+.page{display:none;animation:pageFade 0.35s var(--ease);}
+.page.active{display:block;}
+.page.leaving{display:block;animation:pageFadeOut 0.2s var(--ease) forwards;}
+@keyframes pageFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pageFadeOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-4px)}}
+
+/* ══════════════════════════════════════════════════════
+   LANDING PAGE
+══════════════════════════════════════════════════════ */
+#page-landing{
+  background:
+    radial-gradient(ellipse at 75% 10%,rgba(11,93,59,0.32) 0%,transparent 55%),
+    radial-gradient(ellipse at 5% 90%,rgba(37,99,235,0.1) 0%,transparent 45%),
+    var(--bg);
+}
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;min-height:100vh;
+  padding:8rem 5rem 5rem;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 100px,rgba(200,168,75,0.018) 100px,rgba(200,168,75,0.018) 101px);
+  pointer-events:none;
+}
+.hero-left{position:relative;z-index:2;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-size:0.72rem;font-weight:500;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:2rem;
+}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold);}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,5.5vw,4.8rem);
+  font-weight:300;line-height:1.08;color:var(--ivory);margin-bottom:1.5rem;
+}
+.hero-title em{font-style:italic;color:var(--gold);}
+.hero-sub{
+  font-size:1.02rem;font-weight:300;line-height:1.75;
+  color:var(--ivory-dim);max-width:400px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:0.875rem;align-items:center;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--gold);color:var(--bg);border:none;
+  padding:0.9rem 2rem;font-family:'Inter',sans-serif;
+  font-size:0.88rem;font-weight:600;letter-spacing:0.06em;
+  text-transform:uppercase;cursor:pointer;border-radius:var(--r-sm);
+  transition:background 0.2s,transform 0.15s;position:relative;overflow:hidden;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-ghost{
+  background:transparent;color:var(--ivory);
+  border:1px solid rgba(246,244,239,0.2);padding:0.9rem 1.75rem;
+  font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:400;
+  letter-spacing:0.04em;cursor:pointer;border-radius:var(--r-sm);
+  transition:border-color 0.2s;
+}
+.btn-ghost:hover{border-color:rgba(246,244,239,0.55);}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:3.5rem;
+  padding-top:2rem;border-top:1px solid var(--border-subtle);
+}
+.hero-stat-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;font-weight:600;color:var(--gold);
+}
+.hero-stat-label{
+  font-size:0.72rem;color:rgba(246,244,239,0.45);
+  letter-spacing:0.08em;text-transform:uppercase;margin-top:0.15rem;
+}
+.hero-right{
+  position:relative;display:flex;
+  align-items:center;justify-content:center;z-index:2;
+}
+.horse-container{position:relative;width:440px;height:480px;}
+.horse-glow{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:340px;height:340px;
+  background:radial-gradient(circle,rgba(200,168,75,0.1) 0%,transparent 70%);
+  border-radius:50%;animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.7;}
+  50%{transform:translate(-50%,-50%) scale(1.08);opacity:1;}
+}
+.horse-svg{
+  width:100%;height:100%;
+  filter:drop-shadow(0 0 36px rgba(200,168,75,0.18));
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ── SECTIONS GLOBAL ─────────────────────────────────── */
+section{padding:6rem 5rem;}
+.section-eyebrow{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:0.6rem;margin-bottom:1rem;
+}
+.section-eyebrow::before{content:'';display:block;width:20px;height:1px;background:var(--gold);}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.9rem,3.5vw,2.9rem);
+  font-weight:300;line-height:1.2;color:var(--ivory);margin-bottom:0.75rem;
+}
+
+/* ── OFFER SECTION (What We Offer) ───────────────────── */
+.offer{
+  background:rgba(11,93,59,0.06);
+  border-top:1px solid var(--border-subtle);
+  border-bottom:1px solid var(--border-subtle);
+}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.offer-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);border-radius:var(--r-md);
+  padding:2rem 1.75rem;
+  transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;
+}
+.offer-card:hover{
+  border-color:rgba(200,168,75,0.3);
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-gold);
+}
+.offer-icon{
+  width:44px;height:44px;margin-bottom:1.25rem;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(200,168,75,0.25);border-radius:var(--r-sm);
+  background:var(--gold-dim);
+}
+.offer-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+.offer-icon.blue{border-color:rgba(37,99,235,0.3);background:var(--blue-dim);}
+.offer-icon.blue svg{stroke:var(--blue-light);}
+.offer-icon.red{border-color:rgba(220,38,38,0.25);background:var(--red-dim);}
+.offer-icon.red svg{stroke:var(--red-light);}
+.offer-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:400;color:var(--gold);margin-bottom:0.6rem;
+}
+.offer-card:nth-child(3n+2) .offer-title{color:var(--blue-light);}
+.offer-card:nth-child(3n) .offer-title{color:var(--red-light);}
+.offer-text{font-size:0.88rem;font-weight:300;line-height:1.7;color:var(--ivory-dim);}
+
+/* ── PRODUCTS ────────────────────────────────────────── */
+.products-header{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;margin-bottom:3rem;
+}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.product-card{
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  border-radius:var(--r-lg);padding:2rem;position:relative;overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s;
+}
+.product-card:hover{transform:translateY(-4px);border-color:rgba(200,168,75,0.3);}
+.product-card.featured{
+  background:linear-gradient(140deg,rgba(11,93,59,0.35) 0%,rgba(5,46,43,0.55) 100%);
+  border-color:rgba(200,168,75,0.4);
+}
+.product-card.featured::before{
+  content:'Mais Popular';position:absolute;top:1.1rem;right:1.1rem;
+  font-size:0.62rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--bg);
+  background:var(--gold);padding:0.22rem 0.6rem;border-radius:3px;
+}
+.product-card.blue-card{background:linear-gradient(140deg,rgba(37,99,235,0.1) 0%,rgba(8,16,14,0.6) 100%);border-color:rgba(37,99,235,0.25);}
+.product-card.red-card{background:linear-gradient(140deg,rgba(220,38,38,0.1) 0%,rgba(8,16,14,0.6) 100%);border-color:rgba(220,38,38,0.2);}
+.product-apy{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.2rem;font-weight:300;color:var(--gold);line-height:1;
+}
+.product-card.blue-card .product-apy{color:var(--blue-light);}
+.product-card.red-card .product-apy{color:var(--red-light);}
+.product-apy span{font-size:1.1rem;opacity:0.55;}
+.product-name{
+  font-size:0.82rem;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--ivory-dim);margin:0.4rem 0 1.5rem;
+}
+.product-divider{height:1px;background:var(--border-subtle);margin:1.25rem 0;}
+.product-features{list-style:none;}
+.product-features li{
+  font-size:0.84rem;font-weight:300;color:var(--ivory-dim);
+  padding:0.35rem 0;display:flex;align-items:center;gap:0.55rem;
+}
+.product-features li::before{content:'';width:14px;height:1px;background:var(--gold);flex-shrink:0;}
+.product-card.blue-card .product-features li::before{background:var(--blue-light);}
+.product-card.red-card .product-features li::before{background:var(--red-light);}
+.product-btn{
+  width:100%;margin-top:1.5rem;padding:0.8rem;
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);font-family:'Inter',sans-serif;
+  font-size:0.8rem;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;cursor:pointer;border-radius:var(--r-sm);
+  transition:background 0.2s,color 0.2s;position:relative;overflow:hidden;
+}
+.product-btn:hover{background:var(--gold);color:var(--bg);}
+.product-card.featured .product-btn{background:var(--gold);color:var(--bg);}
+.product-card.featured .product-btn:hover{background:var(--gold-light);}
+.product-card.blue-card .product-btn{border-color:var(--blue-light);color:var(--blue-light);}
+.product-card.blue-card .product-btn:hover{background:var(--blue-light);color:#fff;}
+.product-card.red-card .product-btn{border-color:var(--red-light);color:var(--red-light);}
+.product-card.red-card .product-btn:hover{background:var(--red-light);color:#fff;}
+
+/* ── e-MOLA CARD ─────────────────────────────────────── */
+.emola-hero-card{
+  margin-top:2rem;border:1px solid rgba(200,168,75,0.4);
+  border-radius:var(--r-md);overflow:hidden;
+  background:linear-gradient(135deg,rgba(11,93,59,0.3) 0%,rgba(5,46,43,0.75) 100%);
+  animation:emolaGlow 3s ease-in-out infinite;
+}
+@keyframes emolaGlow{
+  0%,100%{box-shadow:0 0 24px rgba(200,168,75,0.08);}
+  50%{box-shadow:0 0 44px rgba(200,168,75,0.18);}
+}
+.emola-header{
+  display:flex;align-items:center;gap:0.7rem;padding:0.9rem 1.4rem;
+  background:rgba(200,168,75,0.1);border-bottom:1px solid rgba(200,168,75,0.2);
+}
+.emola-header-icon{
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  background:rgba(200,168,75,0.12);border:1px solid rgba(200,168,75,0.3);
+  border-radius:var(--r-sm);font-size:1.2rem;
+}
+.emola-header-title{
+  font-size:0.8rem;font-weight:600;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--gold-light);
+}
+.emola-body{padding:1.5rem 1.4rem;}
+.emola-label{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:0.4rem;}
+.emola-number{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,2.8rem);font-weight:600;
+  color:var(--ivory);letter-spacing:0.06em;margin-bottom:1rem;line-height:1;
+  animation:emolaPulse 2.5s ease-in-out infinite;
+}
+@keyframes emolaPulse{0%,100%{color:var(--ivory);}50%{color:var(--gold-light);}}
+.emola-info-row{
+  display:flex;justify-content:space-between;
+  font-size:0.8rem;color:var(--ivory-dim);padding:0.35rem 0;
+  border-bottom:1px solid var(--border-subtle);
+}
+.btn-copy-emola{
+  width:100%;margin-top:1rem;padding:0.75rem;
+  background:rgba(200,168,75,0.12);border:1px solid rgba(200,168,75,0.35);
+  color:var(--gold-light);font-family:'Inter',sans-serif;
+  font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;border-radius:var(--r-sm);
+  transition:background 0.2s;
+}
+.btn-copy-emola:hover,.btn-copy-emola.copied{background:rgba(200,168,75,0.22);}
+.copy-feedback{font-size:0.75rem;color:var(--success);margin-top:0.4rem;display:none;}
+.copy-feedback.show{display:block;}
+
+/* ── DEPOSIT SECTION ─────────────────────────────────── */
+.deposit{background:rgba(11,93,59,0.04);border-top:1px solid var(--border-subtle);}
+.deposit-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+
+/* ── LOANS ───────────────────────────────────────────── */
+.loans{background:var(--bg);}
+.loans-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.locked-notice{
+  margin-top:1.5rem;padding:1.25rem 1.5rem;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-left:3px solid var(--gold);border-radius:var(--r-md);
+  font-size:0.88rem;color:var(--ivory-dim);line-height:1.6;
+}
+.loan-card{padding:2rem;}
+.loan-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem;}
+.loan-meta-item{text-align:center;padding:0.75rem;background:rgba(246,244,239,0.03);border-radius:var(--r-sm);}
+.loan-meta-val{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);}
+.loan-meta-key{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ivory-dim);margin-top:0.2rem;}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer{background:var(--midnight);border-top:1px solid var(--border);}
+.footer-top{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;
+  gap:3rem;padding:4rem 5rem;
+}
+.footer-logo{
+  display:flex;align-items:center;gap:0.6rem;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:600;letter-spacing:0.12em;color:var(--gold);
+  margin-bottom:1rem;
+}
+.footer-logo svg{width:28px;height:28px;display:block;flex-shrink:0;}
+.footer-desc{font-size:0.85rem;color:rgba(246,244,239,0.45);line-height:1.7;max-width:320px;}
+.footer-col-title{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--ivory-dim);margin-bottom:1.25rem;
+}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:0.6rem;}
+.footer-links a{
+  font-size:0.84rem;color:rgba(246,244,239,0.4);
+  text-decoration:none;cursor:pointer;transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--gold);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.25rem 5rem;border-top:1px solid rgba(200,168,75,0.08);
+  font-size:0.78rem;color:rgba(246,244,239,0.3);
+}
+.footer-badge{
+  display:flex;align-items:center;gap:0.4rem;
+  font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:rgba(200,168,75,0.5);
+}
+
+/* ── FORMS ───────────────────────────────────────────── */
+.form-card{
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  border-radius:var(--r-lg);padding:2.25rem;
+}
+.form-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.45rem;font-weight:400;color:var(--ivory);margin-bottom:0.3rem;
+}
+.form-sub{font-size:0.82rem;color:var(--ivory-dim);margin-bottom:1.75rem;}
+.form-group{margin-bottom:1.35rem;}
+.form-label{
+  display:block;font-size:0.7rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(246,244,239,0.45);margin-bottom:0.5rem;
+}
+.form-input,.form-textarea,.form-select{
+  width:100%;padding:0.82rem 0.95rem;
+  background:rgba(246,244,239,0.04);
+  border:1px solid var(--border-subtle);
+  color:var(--ivory);font-family:'Inter',sans-serif;
+  font-size:0.88rem;border-radius:var(--r-sm);outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{
+  border-color:rgba(200,168,75,0.45);
+  box-shadow:0 0 0 3px rgba(200,168,75,0.07);
+}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(246,244,239,0.32);}
+.form-textarea{min-height:110px;resize:vertical;}
+.form-select option{background:var(--bg-card);}
+.form-note{font-size:0.72rem;color:rgba(246,244,239,0.5);margin-top:0.35rem;}
+.form-submit{
+  width:100%;padding:0.95rem;
+  background:var(--gold);color:var(--bg);
+  border:none;font-family:'Inter',sans-serif;
+  font-size:0.88rem;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;border-radius:var(--r-sm);
+  transition:background 0.2s,transform 0.15s;
+  position:relative;overflow:hidden;
+}
+.form-submit:hover{background:var(--gold-light);transform:translateY(-1px);}
+.form-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.form-error{
+  font-size:0.82rem;color:var(--danger);
+  background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);
+  border-radius:var(--r-sm);padding:0.7rem 0.9rem;
+  margin-bottom:1rem;display:none;
+}
+.form-error.show{display:block;}
+.form-success{
+  font-size:0.82rem;color:var(--success);
+  background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);
+  border-radius:var(--r-sm);padding:0.7rem 0.9rem;
+  margin-bottom:1rem;display:none;
+}
+.form-success.show{display:block;}
+.file-upload-zone{
+  border:1px dashed rgba(200,168,75,0.3);border-radius:var(--r-sm);
+  padding:1.5rem;text-align:center;cursor:pointer;
+  transition:border-color 0.2s,background 0.2s;
+  background:rgba(200,168,75,0.02);
+}
+.file-upload-zone:hover,.file-upload-zone.has-file{
+  border-color:rgba(200,168,75,0.55);background:rgba(200,168,75,0.04);
+}
+.file-upload-zone input{display:none;}
+.file-upload-icon{font-size:1.5rem;margin-bottom:0.4rem;opacity:0.6;}
+.file-upload-text{font-size:0.8rem;color:var(--ivory-dim);}
+.file-upload-name{font-size:0.75rem;color:var(--gold);margin-top:0.35rem;}
+
+/* ══════════════════════════════════════════════════════
+   SPLASH SCREEN
+══════════════════════════════════════════════════════ */
+#splash{
+  position:fixed;inset:0;z-index:10000;
+  background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1), visibility 0.5s;
+  will-change:opacity, transform;
+}
+#splash.hide{
+  opacity:0;
+  transform:scale(1.02);
+  visibility:hidden;
+  pointer-events:none;
+}
+.splash-logo{
+  display:flex;align-items:center;gap:0.8rem;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.8rem;font-weight:700;letter-spacing:-0.02em;
+  color:var(--gold);position:relative;z-index:2;
+  animation:splashLogoIn 0.6s var(--ease) forwards;
+}
+.splash-logo svg{width:52px;height:52px;display:block;flex-shrink:0;}
+.splash-glow{
+  position:absolute;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(200,168,75,0.28) 0%,transparent 70%);
+  border-radius:50%;animation:splashGlow 1.2s var(--ease) infinite;
+}
+@keyframes splashLogoIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splashGlow{0%,100%{transform:scale(1);opacity:0.5}50%{transform:scale(1.18);opacity:1}}
+.splash-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.splash-particle{
+  position:absolute;width:2px;height:2px;background:var(--gold);
+  border-radius:50%;opacity:0;animation:splashParticle 1.8s ease infinite;
+}
+@keyframes splashParticle{0%{opacity:0;transform:translateY(0) scale(0)}20%{opacity:0.7}100%{opacity:0;transform:translateY(-70px) scale(1)}}
+.splash-bar-wrap{
+  width:100px;height:2px;background:rgba(200,168,75,0.12);
+  margin-top:2rem;border-radius:2px;overflow:hidden;
+}
+.splash-bar{
+  height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  width:0;animation:splashLoad 1.6s var(--ease) forwards;
+}
+@keyframes splashLoad{to{width:100%}}
+
+/* ══════════════════════════════════════════════════════
+   GLASS CARD & PREMIUM COMPONENTS
+══════════════════════════════════════════════════════ */
+.glass-card{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:var(--r-md);
+  box-shadow:var(--shadow);
+  transition:transform 0.3s var(--ease),border-color 0.3s,box-shadow 0.3s;
+}
+.glass-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(200,168,75,0.22);
+  box-shadow:0 8px 32px rgba(0,0,0,0.3),var(--shadow-gold);
+}
+
+/* ══════════════════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════════════════ */
+#page-dashboard{
+  min-height:100vh;padding:7rem 3rem 4rem;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(11,93,59,0.28) 0%,transparent 45%),
+    radial-gradient(ellipse at 90% 100%,rgba(37,99,235,0.07) 0%,transparent 40%),
+    var(--bg);
+}
+.dash-premium-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:2.25rem;animation:slideUp 0.5s var(--ease);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dash-premium-header h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:300;color:var(--ivory);
+}
+.dash-premium-header h1 em{font-style:italic;color:var(--gold);}
+.dash-premium-header p{font-size:0.84rem;color:rgba(246,244,239,0.4);margin-top:0.3rem;}
+.dash-level-badge{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  padding:0.4rem 0.9rem;font-size:0.7rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--gold);
+  background:rgba(200,168,75,0.08);border:1px solid rgba(200,168,75,0.25);
+  border-radius:var(--r-sm);
+}
+
+/* ── DASH HAMBURGER (mobile only) ───────────────────── */
+.dash-hamburger{
+  display:none;width:38px;height:38px;flex:none;
+  align-items:center;justify-content:center;
+  background:rgba(246,244,239,0.04);border:1px solid var(--border-subtle);
+  border-radius:var(--r-sm);cursor:pointer;color:var(--ivory);
+  transition:background 0.2s var(--ease);
+}
+.dash-hamburger:hover{background:rgba(246,244,239,0.08);}
+.dash-hamburger svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;}
+
+/* ── DASH SIDEBAR (mobile only) ─────────────────────────
+   Substitui a navegação inferior fixa por um menu lateral que
+   desliza a partir da esquerda, deixando todo o ecrã livre para
+   o conteúdo — o padrão pedido para a navegação em mobile. */
+.dash-sidebar-overlay{
+  position:fixed;inset:0;background:rgba(3,8,7,0.6);
+  backdrop-filter:blur(2px);z-index:998;opacity:0;visibility:hidden;
+  transition:opacity 0.3s var(--ease),visibility 0.3s var(--ease);
+}
+.dash-sidebar-overlay.open{opacity:1;visibility:visible;}
+.dash-sidebar{
+  position:fixed;top:0;left:0;height:100%;width:min(78vw,300px);
+  background:var(--bg-card);border-right:1px solid var(--border-subtle);
+  z-index:999;display:flex;flex-direction:column;
+  transform:translateX(-100%);transition:transform 0.32s var(--ease);
+  box-shadow:0 0 40px rgba(0,0,0,0.4);
+}
+.dash-sidebar.open{transform:translateX(0);}
+.dash-sidebar-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 1.25rem 1.25rem;border-bottom:1px solid var(--border-subtle);
+}
+.dash-sidebar-brand{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:0.06em;
+  color:var(--gold);font-style:italic;
+}
+.dash-sidebar-close{
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  background:transparent;border:none;color:rgba(246,244,239,0.5);cursor:pointer;
+}
+.dash-sidebar-close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;}
+.dash-sidebar-nav{flex:1;padding:0.75rem;display:flex;flex-direction:column;gap:0.2rem;overflow-y:auto;}
+.dash-sidebar-item{
+  display:flex;align-items:center;gap:0.75rem;width:100%;text-align:left;
+  padding:0.75rem 0.9rem;background:transparent;border:none;border-radius:var(--r-sm);
+  color:rgba(246,244,239,0.55);font-family:'Inter',sans-serif;font-size:0.82rem;
+  font-weight:500;cursor:pointer;transition:all 0.2s var(--ease);
+}
+.dash-sidebar-item svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;}
+.dash-sidebar-item:hover{background:rgba(246,244,239,0.04);color:var(--ivory);}
+.dash-sidebar-item.active{background:rgba(200,168,75,0.1);color:var(--gold-light);}
+.dash-sidebar-item.active svg{stroke:var(--gold-light);}
+.dash-sidebar-footer{padding:0.75rem;border-top:1px solid var(--border-subtle);}
+.dash-sidebar-logout{color:rgba(239,68,68,0.75);}
+.dash-sidebar-logout:hover{background:rgba(220,38,38,0.08);color:var(--red-light);}
+
+/* ── DASH TABS ───────────────────────────────────────── */
+.dash-tabs{
+  display:flex;gap:0.2rem;margin-bottom:2rem;
+  padding:0.3rem;background:rgba(5,46,43,0.5);
+  border:1px solid var(--border-subtle);border-radius:var(--r-md);
+  backdrop-filter:blur(12px);overflow-x:auto;scrollbar-width:none;
+}
+.dash-tabs::-webkit-scrollbar{display:none;}
+.dash-tab{
+  flex:1;min-width:max-content;padding:0.7rem 1.15rem;
+  background:transparent;border:none;border-radius:var(--r-sm);
+  color:rgba(246,244,239,0.4);font-family:'Inter',sans-serif;
+  font-size:0.76rem;font-weight:500;letter-spacing:0.08em;
+  text-transform:uppercase;cursor:pointer;
+  transition:all 0.3s var(--ease);
+}
+.dash-tab:hover{color:rgba(246,244,239,0.75);background:rgba(246,244,239,0.03);}
+.dash-tab.active{color:var(--bg);background:var(--gold);box-shadow:0 2px 10px rgba(200,168,75,0.22);}
+.dash-tab-content{display:none;animation:fadeTab 0.4s var(--ease);}
+.dash-tab-content.active{display:block;}
+.dash-tab-content.leaving{display:block;animation:fadeTabOut 0.18s var(--ease) forwards;}
+@keyframes fadeTab{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fadeTabOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-4px)}}
+
+/* ── METRICS GRID ────────────────────────────────────── */
+.metrics-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem;
+}
+.metric-card{
+  padding:1.6rem 1.4rem;position:relative;overflow:hidden;
+}
+.metric-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.4;
+}
+.metric-card.blue-metric::before{background:linear-gradient(90deg,transparent,var(--blue-light),transparent);}
+.metric-card.red-metric::before{background:linear-gradient(90deg,transparent,var(--red-light),transparent);}
+.metric-card.featured{
+  background:linear-gradient(135deg,rgba(11,93,59,0.4) 0%,rgba(5,46,43,0.5) 100%);
+  border-color:rgba(200,168,75,0.3)!important;
+}
+.metric-label{
+  font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(246,244,239,0.38);margin-bottom:0.65rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.metric-value{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:400;
+  color:var(--gold);line-height:1;
+}
+.metric-value.light{color:var(--ivory);}
+.metric-value.blue{color:var(--blue-light);}
+.metric-value.red{color:var(--red-light);}
+.metric-value span{font-size:0.72rem;opacity:0.5;margin-left:0.2rem;}
+.metric-change{
+  display:inline-flex;align-items:center;gap:0.25rem;
+  font-size:0.7rem;margin-top:0.6rem;padding:0.18rem 0.45rem;
+  border-radius:4px;background:rgba(34,197,94,0.1);color:var(--success);
+}
+.metric-change.neutral{background:rgba(200,168,75,0.08);color:var(--gold-light);}
+.metric-change.blue-c{background:rgba(37,99,235,0.1);color:var(--blue-light);}
+
+/* ── CHARTS ──────────────────────────────────────────── */
+.charts-row{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:1rem;margin-bottom:1.75rem;
+}
+.chart-panel{padding:1.4rem;min-height:260px;}
+.chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;}
+.chart-title{
+  font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(246,244,239,0.38);
+}
+.chart-title strong{
+  display:block;font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:400;color:var(--ivory);
+  letter-spacing:0;text-transform:none;margin-top:0.2rem;
+}
+.chart-legend{display:flex;gap:0.75rem;font-size:0.66rem;color:rgba(246,244,239,0.32);}
+.chart-legend span::before{
+  content:'';display:inline-block;width:6px;height:6px;
+  border-radius:50%;margin-right:0.3rem;vertical-align:middle;
+}
+.chart-legend .leg-gold::before{background:var(--gold);}
+.chart-legend .leg-emerald::before{background:var(--success);}
+.chart-legend .leg-blue::before{background:var(--blue-light);}
+.chart-svg{width:100%;height:180px;display:block;}
+.chart-line{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawLine 1.2s var(--ease) forwards;}
+.chart-area{opacity:0;animation:fadeArea 0.8s var(--ease) 0.4s forwards;}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes fadeArea{to{opacity:1}}
+.chart-grid-line{stroke:rgba(200,168,75,0.05);stroke-width:1;}
+.chart-dot{fill:var(--gold);opacity:0;animation:popDot 0.4s var(--ease) forwards;}
+@keyframes popDot{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+
+.growth-indicators{display:flex;flex-direction:column;gap:0.75rem;}
+.growth-item{padding:1rem;display:flex;justify-content:space-between;align-items:center;}
+.growth-item-label{font-size:0.76rem;color:var(--ivory-dim);}
+.growth-item-val{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--gold);}
+.progress-bar-wrap{height:3px;background:rgba(246,244,239,0.06);border-radius:2px;margin-top:0.6rem;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--emerald),var(--gold));border-radius:2px;width:0;transition:width 1s var(--ease);}
+
+/* ── DASH PANELS ─────────────────────────────────────── */
+.dash-panel{padding:1.5rem;}
+.dash-panel-title{
+  font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(246,244,239,0.45);margin-bottom:1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.dash-panel-title span{font-weight:400;color:rgba(246,244,239,0.3);letter-spacing:0.04em;text-transform:none;}
+.dash-form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+/* ── TX LIST ─────────────────────────────────────────── */
+.tx-list{list-style:none;}
+.tx-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.9rem 0;border-bottom:1px solid var(--border-subtle);
+}
+.tx-item:last-child{border:none;}
+.tx-type{display:flex;align-items:center;gap:0.75rem;}
+.tx-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+  background:var(--gold);
+}
+.tx-dot.levantamento,.tx-dot.investimento{background:var(--blue-light);}
+.tx-dot.credito{background:var(--blue-light);}
+.tx-dot.rendimento,.tx-dot.comissao{background:var(--success);}
+.tx-amount{font-family:'Cormorant Garamond',serif;font-size:1.1rem;text-align:right;}
+.tx-amount.credit{color:var(--success);}
+.tx-amount.debit{color:var(--red-light);}
+.tx-status{font-size:0.68rem;color:var(--ivory-dim);text-align:right;margin-top:0.15rem;}
+.tx-status.confirmado,.tx-status.depositado{color:var(--success);}
+.tx-status.rejeitado{color:var(--danger);}
+.tx-status.pendente{color:var(--gold);}
+
+/* ── INVEST CARDS ────────────────────────────────────── */
+.invest-hero{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem;margin-bottom:1.75rem;}
+.invest-hero-stat{padding:2rem;text-align:center;}
+.invest-cycle-card{padding:2rem;}
+.cycle-progress-ring{width:110px;height:110px;margin:0 auto 0.9rem;position:relative;}
+.cycle-progress-ring svg{transform:rotate(-90deg);}
+.cycle-progress-ring circle{fill:none;stroke-width:5;}
+.cycle-ring-bg{stroke:rgba(246,244,239,0.07);}
+.cycle-ring-fill{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.2s var(--ease);}
+.cycle-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.cycle-center-val{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);}
+.cycle-center-label{font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(246,244,239,0.38);}
+.cycle-bar-label{display:flex;justify-content:space-between;font-size:0.7rem;color:var(--ivory-dim);margin-bottom:0.35rem;}
+
+.invest-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-bottom:1.75rem;}
+.invest-premium-card{padding:1.4rem;}
+.invest-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;}
+.invest-plan{font-size:0.82rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--ivory);}
+.invest-apy{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold);}
+.invest-meta{font-size:0.78rem;color:var(--ivory-dim);}
+.invest-badge{
+  display:inline-block;margin-left:0.5rem;
+  padding:0.15rem 0.5rem;font-size:0.62rem;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;border-radius:3px;
+}
+.invest-badge.carencia{background:rgba(200,168,75,0.12);color:var(--gold);}
+.invest-badge.ativo{background:rgba(34,197,94,0.12);color:var(--success);}
+
+/* ── CREDIT ──────────────────────────────────────────── */
+.credit-hero{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.75rem;}
+.credit-limit-card{
+  padding:2.25rem;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(200,168,75,0.1) 0%,rgba(5,46,43,0.5) 100%)!important;
+  border-color:rgba(200,168,75,0.35)!important;
+}
+.credit-limit-card::after{
+  content:'';position:absolute;top:-50%;right:-20%;
+  width:180px;height:180px;background:radial-gradient(circle,rgba(200,168,75,0.12),transparent 70%);
+  pointer-events:none;
+}
+.credit-limit-label{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(200,168,75,0.65);margin-bottom:0.65rem;}
+.credit-limit-val{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:300;color:var(--ivory);line-height:1;}
+.credit-limit-val span{font-size:0.9rem;color:rgba(246,244,239,0.35);}
+.credit-badges{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;}
+.credit-badge{
+  padding:0.3rem 0.65rem;font-size:0.62rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--gold);
+  background:rgba(200,168,75,0.1);border:1px solid rgba(200,168,75,0.25);
+  border-radius:4px;
+}
+.credit-simulator{padding:1.75rem;}
+.simulator-result{
+  margin-top:1.25rem;padding:1.1rem;
+  background:rgba(11,93,59,0.2);border:1px solid rgba(34,197,94,0.15);
+  border-radius:var(--r-sm);
+}
+.simulator-result-row{
+  display:flex;justify-content:space-between;padding:0.45rem 0;
+  font-size:0.86rem;border-bottom:1px solid rgba(246,244,239,0.05);
+}
+.simulator-result-row:last-child{border:none;font-weight:600;color:var(--gold);}
+
+/* ── OPS TAB ─────────────────────────────────────────── */
+.deposit-stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem;
+}
+.deposit-stat{padding:1.25rem;text-align:center;}
+.deposit-stat-val{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);}
+.deposit-stat-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ivory-dim);margin-top:0.2rem;}
+.dash-deposit-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+
+/* ── SKELETON & RIPPLE ───────────────────────────────── */
+.skeleton{
+  background:linear-gradient(90deg,rgba(246,244,239,0.03) 25%,rgba(246,244,239,0.06) 50%,rgba(246,244,239,0.03) 75%);
+  background-size:200% 100%;animation:shimmer 1.2s infinite;
+  border-radius:var(--r-sm);
+}
+@keyframes shimmer{to{background-position:-200% 0}}
+.skeleton-metric{height:90px;}
+.skeleton-chart{height:180px;}
+.ripple{
+  position:absolute;border-radius:50%;background:rgba(255,255,255,0.2);
+  transform:scale(0);animation:rippleAnim 0.6s var(--ease);pointer-events:none;
+}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+
+/* ── LOADING ─────────────────────────────────────────── */
+.spinner{
+  display:inline-block;width:13px;height:13px;
+  border:2px solid rgba(8,16,14,0.35);border-top-color:var(--bg);
+  border-radius:50%;animation:spin 0.6s linear infinite;
+  margin-right:7px;vertical-align:middle;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── FADE IN ─────────────────────────────────────────── */
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+
+/* ── ADMIN PANEL ─────────────────────────────────────── */
+#page-admin{min-height:100vh;padding:7rem 3rem 4rem;background:var(--bg);}
+.admin-tabs{display:flex;gap:0;border-bottom:1px solid var(--border-subtle);margin-bottom:1.75rem;flex-wrap:wrap;}
+.admin-tab{
+  padding:0.7rem 1.4rem;background:transparent;
+  border:none;border-bottom:2px solid transparent;
+  color:rgba(246,244,239,0.45);font-family:'Inter',sans-serif;
+  font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:color 0.2s,border-color 0.2s;
+}
+.admin-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.admin-table{width:100%;border-collapse:collapse;font-size:0.83rem;}
+.admin-table th{
+  text-align:left;padding:0.7rem 0.9rem;
+  font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(246,244,239,0.35);border-bottom:1px solid var(--border-subtle);font-weight:500;
+}
+.admin-table td{padding:0.8rem 0.9rem;border-bottom:1px solid rgba(200,168,75,0.05);color:var(--ivory-dim);}
+.admin-table tr:hover td{background:rgba(200,168,75,0.025);}
+.btn-approve{
+  background:transparent;border:1px solid var(--success);
+  color:var(--success);padding:0.28rem 0.7rem;
+  font-size:0.7rem;cursor:pointer;border-radius:4px;
+  transition:background 0.2s,color 0.2s;
+}
+.btn-approve:hover{background:var(--success);color:var(--bg);}
+
+/* ── PARCEIROS ───────────────────────────────────────── */
+.parceiros-page{padding:4.5rem 5vw 3rem;max-width:900px;margin:0 auto;}
+.parceiros-hero{text-align:center;margin-bottom:2.5rem;}
+.parceiros-hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--ivory);margin-bottom:0.6rem;}
+.parceiros-hero h1 em{color:var(--gold);font-style:italic;}
+.parceiros-hero p{color:var(--ivory-dim);font-size:0.95rem;max-width:520px;margin:0 auto;}
+.partner-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem;}
+.partner-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.4rem;text-align:center;}
+.partner-card-label{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:0.4rem;}
+.partner-card-value{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:600;color:var(--gold);}
+.partner-card-value.small{font-size:1rem;}
+.mission-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.75rem;margin-bottom:1.5rem;}
+.mission-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;}
+.mission-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--ivory);}
+.mission-badge{background:var(--gold-dim);color:var(--gold);font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 0.6rem;border-radius:20px;border:1px solid rgba(200,168,75,0.3);}
+.mission-badge.done{background:rgba(34,197,94,0.1);color:var(--success);border-color:rgba(34,197,94,0.3);}
+.mission-progress-bar{height:8px;background:rgba(246,244,239,0.06);border-radius:4px;overflow:hidden;margin-bottom:0.6rem;}
+.mission-progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width 0.8s cubic-bezier(0.22,1,0.36,1);}
+.mission-info{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--ivory-dim);}
+.mission-info strong{color:var(--ivory);}
+.missions-list{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem;}
+.missions-list-item{display:flex;align-items:center;justify-content:space-between;padding:0.7rem 1rem;background:var(--bg-card2);border:1px solid var(--border-subtle);border-radius:var(--r-md);font-size:0.82rem;}
+.missions-list-item .m-num{color:var(--ivory-dim);min-width:60px;}
+.missions-list-item .m-target{color:var(--ivory);}
+.missions-list-item .m-reward{color:var(--gold);font-weight:600;}
+.missions-list-item .m-status{font-size:0.7rem;padding:0.2rem 0.5rem;border-radius:12px;}
+.m-status.done{background:rgba(34,197,94,0.1);color:var(--success);}
+.m-status.active{background:var(--gold-dim);color:var(--gold);}
+.m-status.pending{background:rgba(246,244,239,0.04);color:var(--ivory-dim);}
+.partner-code-box{background:var(--midnight);border:1px solid var(--border);border-radius:var(--r-md);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.partner-code-display{font-family:'Space Grotesk',monospace;font-size:1.6rem;font-weight:700;color:var(--gold);letter-spacing:0.12em;}
+.partner-code-copy{background:transparent;border:1px solid var(--border);color:var(--ivory-dim);padding:0.4rem 0.85rem;border-radius:var(--r-sm);font-size:0.75rem;cursor:pointer;transition:all 0.2s;}
+.partner-code-copy:hover{border-color:var(--gold);color:var(--gold);}
+.dep-history-table{width:100%;border-collapse:collapse;font-size:0.8rem;}
+.dep-history-table th{text-align:left;padding:0.5rem 0.7rem;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(246,244,239,0.3);border-bottom:1px solid var(--border-subtle);}
+.dep-history-table td{padding:0.65rem 0.7rem;border-bottom:1px solid rgba(200,168,75,0.04);color:var(--ivory-dim);}
+.join-form{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;max-width:420px;margin:0 auto;}
+.join-form h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;color:var(--ivory);margin-bottom:0.4rem;}
+.join-form p{color:var(--ivory-dim);font-size:0.85rem;margin-bottom:1.25rem;}
+
+/* ── TOAST ───────────────────────────────────────────── */
+#toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:9999;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:1rem 1.4rem;
+  font-size:0.85rem;color:var(--ivory);
+  box-shadow:var(--shadow);
+  max-width:340px;line-height:1.5;
+  transform:translateY(20px);opacity:0;
+  transition:transform 0.3s var(--ease),opacity 0.3s;
+  pointer-events:none;
+}
+#toast.show{transform:none;opacity:1;}
+
+/* ══════════════════════════════════════════════════════
+   MODALS
+══════════════════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:2.25rem;
+  width:100%;max-width:440px;position:relative;
+  animation:modalIn 0.3s var(--ease);
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95) translateY(-10px)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  background:transparent;border:none;color:var(--ivory-dim);
+  font-size:1.4rem;cursor:pointer;padding:0.25rem 0.5rem;
+  transition:color 0.2s;line-height:1;
+}
+.modal-close:hover{color:var(--ivory);}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem;font-weight:400;color:var(--ivory);margin-bottom:0.25rem;
+}
+.modal-sub{font-size:0.82rem;color:var(--ivory-dim);margin-bottom:1.5rem;}
+.modal-switch{
+  text-align:center;margin-top:1.25rem;
+  font-size:0.82rem;color:var(--ivory-dim);
+}
+.modal-switch a{color:var(--gold);cursor:pointer;text-decoration:none;font-weight:500;}
+.modal-switch a:hover{text-decoration:underline;}
+
+/* ── TERMS MODAL ─────────────────────────────────────── */
+.terms-modal{max-width:620px!important;}
+.terms-body{
+  max-height:40vh;overflow-y:auto;padding:1.25rem;
+  background:rgba(246,244,239,0.02);border:1px solid var(--border-subtle);
+  border-radius:var(--r-sm);margin:1.25rem 0;
+  font-size:0.7rem;line-height:1.7;color:rgba(246,244,239,0.4);
+  scrollbar-width:thin;
+}
+.terms-body::-webkit-scrollbar{width:4px;}
+.terms-body::-webkit-scrollbar-thumb{background:rgba(200,168,75,0.2);border-radius:2px;}
+.terms-accept-row{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:1rem;background:rgba(200,168,75,0.04);
+  border:1px solid var(--border);border-radius:var(--r-sm);margin-bottom:1rem;
+}
+.terms-accept-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--gold);cursor:pointer;}
+.terms-accept-row label{font-size:0.84rem;color:var(--ivory);cursor:pointer;}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE — 375 / 768 / 1024 / 1440+
+══════════════════════════════════════════════════════ */
+
+/* ── 1440+ (wide screens) ───────────────────────────── */
+@media (min-width:1440px){
+  nav{padding:1.1rem 5rem;}
+  .hero{padding:9rem 6rem 5rem;}
+  section{padding:7rem 6rem;}
+  #page-dashboard,#page-admin{padding:8rem 5rem 5rem;}
+  .footer-top{padding:5rem 6rem;}
+  .footer-bottom{padding:1.5rem 6rem;}
+}
+
+/* ── ≤1200px ────────────────────────────────────────── */
+@media (max-width:1200px){
+  .metrics-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ── ≤1024px (tablets landscape) ───────────────────── */
+@media (max-width:1024px){
+  nav{padding:1rem 2rem;}
+  .hero,.footer-top{padding-left:2.5rem;padding-right:2.5rem;}
+  section{padding:5rem 2.5rem;}
+  .hero{padding-top:7rem;}
+  .deposit-layout,.loans-layout{gap:2.5rem;}
+  .charts-row{grid-template-columns:1fr;}
+  #page-dashboard,#page-admin{padding:7rem 2rem 4rem;}
+}
+
+/* ── ≤900px (tablets portrait + big phones) ─────────── */
+@media (max-width:900px){
+  .nav-links{display:none;}
+  .nav-hamburger{display:block;}
+  .hero{grid-template-columns:1fr;padding:6rem 1.75rem 3.5rem;min-height:auto;}
+  .hero-right{display:none;}
+  .hero-title{font-size:clamp(2.2rem,7vw,3.2rem);}
+  section{padding:4rem 1.75rem;}
+  .offer-grid,.products-grid{grid-template-columns:1fr;}
+  .deposit-layout,.loans-layout,.footer-top{grid-template-columns:1fr;}
+  .footer-top{padding:3rem 1.75rem;}
+  .footer-bottom{padding:1rem 1.75rem;flex-direction:column;gap:0.5rem;text-align:center;}
+  #page-dashboard,#page-admin{padding:5.5rem 1.25rem 4rem;}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);}
+  .charts-row,.invest-hero,.credit-hero{grid-template-columns:1fr;}
+  .deposit-stats-row{grid-template-columns:repeat(2,1fr);}
+  .dash-form-row,.dash-deposit-grid{grid-template-columns:1fr!important;}
+  /* Em mobile, os separadores do dashboard saem da barra horizontal
+     (que ocupava espaço igual ao do desktop) e passam para o menu
+     lateral acedido pelo hambúrguer — daí escondermos .dash-tabs e
+     o antigo .dash-bottom-nav, e mostrarmos o botão de hambúrguer. */
+  .dash-tabs{display:none!important;}
+  .dash-bottom-nav{display:none!important;}
+  .dash-hamburger{display:flex;}
+  .products-header{flex-direction:column;align-items:flex-start;gap:0.75rem;}
+  nav{padding:0.9rem 1.25rem;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+
+/* ── ≤768px (standard mobile landscape / large phones) ─ */
+@media (max-width:768px){
+  .hero{padding:5.5rem 1.25rem 3rem;}
+  .hero-stats{gap:1.5rem;flex-wrap:wrap;}
+  section{padding:3.5rem 1.25rem;}
+  .metrics-grid{grid-template-columns:1fr 1fr;}
+  .deposit-stats-row{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-top{padding:2.5rem 1.25rem;}
+  .offer-grid{grid-template-columns:1fr;}
+  .loan-meta{grid-template-columns:repeat(3,1fr);}
+  .parceiros-page{padding:4rem 1.25rem 3rem;}
+  #page-admin{padding:5rem 1rem 5rem;}
+  .admin-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .admin-table{font-size:0.75rem;}
+  .admin-table th,.admin-table td{padding:0.55rem 0.6rem;}
+  .notif-panel{right:0.75rem;left:0.75rem;width:auto;}
+  #toast{bottom:5rem;right:1rem;left:1rem;max-width:none;}
+}
+
+/* ── ≤480px (standard phones portrait) ─────────────── */
+@media (max-width:480px){
+  nav{padding:0.8rem 1rem;}
+  .nav-logo{font-size:1.2rem;}
+  .hero{padding:5rem 1rem 2.5rem;}
+  .hero-title{font-size:clamp(1.9rem,8vw,2.6rem);}
+  .hero-actions{flex-direction:column;align-items:stretch;}
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost{width:100%;text-align:center;}
+  section{padding:3rem 1rem;}
+  .metrics-grid{grid-template-columns:1fr 1fr;gap:0.75rem;}
+  .metric-card{padding:1.1rem 1rem;}
+  .metric-value{font-size:1.4rem;}
+  .deposit-stats-row{grid-template-columns:1fr 1fr;gap:0.75rem;}
+  .loan-meta{grid-template-columns:repeat(3,1fr);gap:0.5rem;}
+  .dash-premium-header{flex-direction:column;align-items:flex-start;gap:0.75rem;}
+  .modal{padding:1.5rem;}
+  .modal-title{font-size:1.4rem;}
+  .partner-cards{grid-template-columns:1fr 1fr;}
+  .missions-list-item{flex-wrap:wrap;gap:0.35rem;}
+}
+
+/* ── ≤375px (small phones) ─────────────────────────── */
+@media (max-width:375px){
+  nav{padding:0.75rem 0.85rem;}
+  .hero{padding:4.5rem 0.85rem 2.5rem;}
+  .hero-title{font-size:1.85rem;}
+  section{padding:2.75rem 0.85rem;}
+  .metrics-grid{grid-template-columns:1fr;}
+  .deposit-stats-row{grid-template-columns:1fr 1fr;}
+  .partner-cards{grid-template-columns:1fr;}
+  .dash-bnav-item{font-size:0.52rem;padding:0.5rem 0.15rem 0.45rem;}
+  .products-grid{grid-template-columns:1fr;}
+  .loan-meta{grid-template-columns:1fr;gap:0.5rem;}
+  .form-card{padding:1.5rem 1rem;}
+}
+
+/* ── BOTTOM SIDEBAR NAV ──────────────────────────────── */
+.dash-bottom-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;z-index:190;
+  background:rgba(8,16,14,0.97);
+  backdrop-filter:blur(24px);
+  border-top:1px solid var(--border-subtle);
+  padding:0 0.25rem env(safe-area-inset-bottom,0);
+}
+.dash-bottom-nav-inner{
+  display:flex;align-items:stretch;
+  max-width:600px;margin:0 auto;
+}
+.dash-bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.2rem;padding:0.55rem 0.25rem 0.5rem;
+  background:transparent;border:none;cursor:pointer;
+  color:rgba(246,244,239,0.35);
+  font-family:'Inter',sans-serif;font-size:0.58rem;
+  letter-spacing:0.06em;text-transform:uppercase;font-weight:500;
+  transition:color 0.2s;position:relative;
+  -webkit-tap-highlight-color:transparent;
+}
+.dash-bnav-item svg{
+  width:20px;height:20px;stroke:currentColor;
+  fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke 0.2s;
+}
+.dash-bnav-item.active{color:var(--gold);}
+.dash-bnav-item.active svg{stroke:var(--gold);}
+.dash-bnav-item.active::before{
+  content:'';position:absolute;top:0;left:20%;right:20%;
+  height:2px;background:var(--gold);border-radius:0 0 2px 2px;
+}
+
+/* ── PROFILE TAB ─────────────────────────────────────── */
+.profile-avatar-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  gap:0.75rem;margin-bottom:2rem;
+}
+.profile-avatar{
+  width:88px;height:88px;border-radius:50%;
+  background:var(--midnight);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;cursor:pointer;position:relative;
+  transition:border-color 0.2s;
+}
+.profile-avatar:hover{border-color:var(--gold);}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.profile-avatar-placeholder{font-size:2.2rem;color:var(--ivory-dim);pointer-events:none;}
+.profile-avatar-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.5);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.2s;border-radius:50%;
+  font-size:0.62rem;color:#fff;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;
+}
+.profile-avatar:hover .profile-avatar-overlay{opacity:1;}
+.profile-name-display{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;color:var(--ivory);}
+.profile-email-display{font-size:0.78rem;color:var(--ivory-dim);}
+/* ══════════════════════════════════════════════════════
+   CONNECTION ERROR PAGE
+══════════════════════════════════════════════════════ */
+#page-error{
+  min-height:100vh;display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem 1.5rem;text-align:center;
+  background:var(--bg);
+}
+#page-error.active{display:flex;}
+.error-icon{
+  width:72px;height:72px;
+  border:2px solid rgba(200,168,75,0.3);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.75rem;
+  background:var(--gold-dim);
+}
+.error-icon svg{width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+.error-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,4vw,2.2rem);font-weight:300;
+  color:var(--ivory);margin-bottom:0.75rem;
+}
+.error-desc{
+  font-size:0.9rem;color:var(--ivory-dim);line-height:1.7;
+  max-width:420px;margin:0 auto 2rem;
+}
+.error-retry{
+  background:var(--gold);color:var(--bg);border:none;
+  padding:0.85rem 2rem;font-family:'Inter',sans-serif;
+  font-size:0.85rem;font-weight:600;letter-spacing:0.07em;
+  text-transform:uppercase;cursor:pointer;border-radius:var(--r-sm);
+  transition:background 0.2s,transform 0.15s;
+}
+.error-retry:hover{background:var(--gold-light);transform:translateY(-1px);}
+
+/* ══════════════════════════════════════════════════════
+   VISUAL IDENTITY — REFINED HERO & SECTION ACCENTS
+══════════════════════════════════════════════════════ */
+
+/* Asymmetric hero accent line */
+.hero-left::after{
+  content:'';position:absolute;left:0;bottom:-2rem;
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+
+/* Section divider accent */
+.section-eyebrow::after{
+  content:'';display:block;flex:1;
+  height:1px;background:linear-gradient(90deg,var(--border),transparent);
+  max-width:120px;
+}
+
+/* Offer card left-border accent on hover */
+.offer-card{border-left:2px solid transparent;transition:border-left-color 0.3s,border-color 0.3s,transform 0.3s,box-shadow 0.3s;}
+.offer-card:hover{border-left-color:var(--gold);}
+.offer-card:nth-child(3n+2):hover{border-left-color:var(--blue-light);}
+.offer-card:nth-child(3n):hover{border-left-color:var(--red-light);}
+
+/* Product card subtle top stripe */
+.product-card::after{
+  content:'';position:absolute;top:0;left:1.5rem;right:1.5rem;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.product-card:hover::after{opacity:0.6;}
+.product-card.blue-card::after{background:linear-gradient(90deg,transparent,var(--blue-light),transparent);}
+.product-card.red-card::after{background:linear-gradient(90deg,transparent,var(--red-light),transparent);}
+
+/* Dashboard panel left accent */
+.dash-panel.glass-card,.glass-card.chart-panel{
+  border-left:2px solid var(--border);
+  transition:border-left-color 0.3s,transform 0.3s var(--ease),border-color 0.3s,box-shadow 0.3s;
+}
+.dash-panel.glass-card:hover,.glass-card.chart-panel:hover{border-left-color:var(--gold);}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-glow"></div>
+  <div class="splash-particles" id="splashParticles"></div>
+  <div class="splash-logo">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+      <rect width="52" height="52" rx="12" fill="url(#sg_splash)"/>
+      <path d="M14 34 L20 18 L26 28 L32 18 L38 34" stroke="#C8A84B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="26" cy="18" r="3" fill="#C8A84B"/>
+      <defs>
+        <linearGradient id="sg_splash" x1="0" y1="0" x2="52" y2="52">
+          <stop offset="0%" stop-color="#0B5D3B"/>
+          <stop offset="100%" stop-color="#052E2B"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    ANURA
+  </div>
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="goTo('landing')">
+    <svg width="34" height="34" viewBox="0 0 52 52" fill="none">
+      <rect width="52" height="52" rx="12" fill="url(#sg_nav)"/>
+      <path d="M14 34 L20 18 L26 28 L32 18 L38 34" stroke="#C8A84B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="26" cy="18" r="3" fill="#C8A84B"/>
+      <defs>
+        <linearGradient id="sg_nav" x1="0" y1="0" x2="52" y2="52">
+          <stop offset="0%" stop-color="#0B5D3B"/>
+          <stop offset="100%" stop-color="#052E2B"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    ANURA
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a onclick="goTo('landing');setTimeout(()=>scrollSect('oferta'),50)">O que Oferecemos</a>
+    <a onclick="goTo('landing');setTimeout(()=>scrollSect('produtos'),50)">Planos</a>
+    <a onclick="goTo('landing');setTimeout(()=>scrollSect('credito'),50)">Crédito</a>
+    <a id="navParceirosLink" onclick="STATE.user?goTo('parceiros'):scrollSect('parceiros-landing')" style="cursor:pointer;display:flex;align-items:center;gap:0.4rem;color:var(--gold)">Parceiros<span style="font-size:0.6rem;background:rgba(200,168,75,0.15);border:1px solid rgba(200,168,75,0.35);color:var(--gold-light);padding:0.12rem 0.4rem;border-radius:3px;letter-spacing:0.04em;text-transform:none">Ganhe MT</span></a>
+  </div>
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+  <div id="navGuest">
+    <a class="nav-cta" onclick="openModal('login')">Entrar</a>
+  </div>
+  <div id="navUser" style="display:none" class="nav-user-area">
+    <button class="nav-notif-btn" id="btnNotif" onclick="toggleNotifPanel()" title="Notificações">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+    </button>
+    <span class="nav-user-name" id="navUserName">—</span>
+    <a class="nav-cta" onclick="goTo('dashboard')">Painel</a>
+    <button class="btn-logout" onclick="doLogout()">Sair</button>
+  </div>
+  <button class="nav-hamburger" onclick="toggleMobileMenu()">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="closeMobileMenu();goTo('landing');setTimeout(()=>scrollSect('oferta'),50)">O que Oferecemos</a>
+  <a onclick="closeMobileMenu();goTo('landing');setTimeout(()=>scrollSect('produtos'),50)">Planos</a>
+  <a onclick="closeMobileMenu();goTo('landing');setTimeout(()=>scrollSect('credito'),50)">Crédito</a>
+  <a id="mobileParceirosLink" onclick="closeMobileMenu();STATE.user?goTo('parceiros'):scrollSect('parceiros-landing')" style="cursor:pointer;color:var(--gold);display:flex;align-items:center;gap:0.5rem">Parceiros<span style="font-size:0.62rem;background:rgba(200,168,75,0.15);border:1px solid rgba(200,168,75,0.35);color:var(--gold-light);padding:0.12rem 0.45rem;border-radius:3px;letter-spacing:0.04em;text-transform:none">Ganhe MT</span></a>
+  <a onclick="closeMobileMenu();openModal('login')" style="color:var(--gold)">Entrar</a>
+</div>
+
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-header">
+    <span>Notificações</span>
+    <button onclick="markNotifsRead()">Marcar lidas</button>
+  </div>
+  <div class="notif-list" id="notifList"><div class="notif-empty">Sem notificações.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     DASHBOARD SIDEBAR (mobile)
+     Substitui a navegação em barra inferior por um menu lateral
+     deslizante em telas pequenas, otimizando o espaço vertical
+     do ecrã e aproximando a experiência de uma app nativa.
+══════════════════════════════════════════════════════ -->
+<div class="dash-sidebar-overlay" id="dashSidebarOverlay" onclick="closeDashSidebar()"></div>
+<aside class="dash-sidebar" id="dashSidebar">
+  <div class="dash-sidebar-header">
+    <span class="dash-sidebar-brand">ANURA</span>
+    <button class="dash-sidebar-close" onclick="closeDashSidebar()" aria-label="Fechar menu">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="dash-sidebar-nav">
+    <button class="dash-sidebar-item active" id="dsb-overview" onclick="dashTabFromSidebar('overview')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Visão Geral
+    </button>
+    <button class="dash-sidebar-item" id="dsb-invest" onclick="dashTabFromSidebar('invest')">
+      <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Investimentos
+    </button>
+    <button class="dash-sidebar-item" id="dsb-credit" onclick="dashTabFromSidebar('credit')">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Microcrédito
+    </button>
+    <button class="dash-sidebar-item" id="dsb-ops" onclick="dashTabFromSidebar('ops')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Operações
+    </button>
+    <button class="dash-sidebar-item" id="dsb-parceiros" onclick="dashTabFromSidebar('parceiros')">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Parceiros
+    </button>
+    <button class="dash-sidebar-item" id="dsb-profile" onclick="dashTabFromSidebar('profile')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Perfil
+    </button>
+  </nav>
+  <div class="dash-sidebar-footer">
+    <button class="dash-sidebar-item dash-sidebar-logout" onclick="closeDashSidebar();doLogout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Terminar Sessão
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">🌍 Fintech Premium · Moçambique</div>
+      <h1 class="hero-title">
+        O seu dinheiro<br><em>a trabalhar</em><br>para si.
+      </h1>
+      <p class="hero-sub">
+        Invista, poupe e aceda ao microcrédito numa plataforma de nível internacional — concebida para Moçambique.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary ripple-host" onclick="openModal('login')">Entrar</button>
+        <button class="btn-ghost" onclick="scrollSect('oferta')">O que Oferecemos</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">200 MT</div>
+          <div class="hero-stat-label">Depósito Mínimo</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">40%</div>
+          <div class="hero-stat-label">Rendimento Máx./mês</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">2 min</div>
+          <div class="hero-stat-label">Para Levantar</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="horse-container">
+        <div class="horse-glow"></div>
+        <svg class="horse-svg" viewBox="0 0 480 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#C8A84B" stop-opacity="0.08"/><stop offset="100%" stop-color="#C8A84B" stop-opacity="0"/></radialGradient>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C8A84B" stop-opacity="0.9"/><stop offset="100%" stop-color="#a8893b" stop-opacity="0.7"/></linearGradient>
+          </defs>
+          <ellipse cx="240" cy="290" rx="200" ry="200" fill="url(#glow)"/>
+          <g stroke="url(#bodyGrad)" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 160 300 Q 155 260 165 240 Q 180 220 210 215 Q 240 210 265 220 Q 295 235 305 260 Q 315 285 310 320 Q 305 355 285 370 Q 265 385 240 382 Q 210 380 190 365 Q 168 348 160 300 Z" fill="rgba(200,168,75,0.07)" stroke-width="1.2"/>
+            <path d="M 210 215 Q 215 190 225 175 Q 235 160 245 158 Q 255 156 263 162 Q 270 170 268 185 Q 265 200 258 210 Q 252 218 245 220" fill="rgba(200,168,75,0.05)" stroke-width="1.2"/>
+            <path d="M 245 158 Q 258 145 270 140 Q 282 137 290 142 Q 298 148 296 160 Q 294 172 285 180 Q 276 187 265 185 Q 252 182 245 172 Z" fill="rgba(200,168,75,0.08)" stroke-width="1.2"/>
+            <path d="M 228 172 Q 220 160 218 150 Q 218 140 224 135" stroke-width="0.8" fill="none"/>
+            <path d="M 235 168 Q 225 155 224 143 Q 224 133 230 128" stroke-width="0.8" fill="none"/>
+            <path d="M 242 165 Q 234 150 233 138 Q 233 127 239 122" stroke-width="0.8" fill="none"/>
+            <path d="M 185 368 Q 182 390 178 415 Q 175 430 176 445 Q 177 455 183 456 Q 189 456 191 445 Q 193 430 193 410 Q 193 390 192 370" stroke-width="1.4" fill="none"/>
+            <path d="M 215 378 Q 213 400 212 425 Q 211 440 213 452 Q 215 460 220 459 Q 225 458 226 448 Q 227 435 226 415 Q 225 395 222 378" stroke-width="1.4" fill="none"/>
+            <path d="M 265 378 Q 267 400 268 425 Q 269 440 267 452 Q 265 460 260 459 Q 255 458 254 448 Q 253 435 254 415 Q 255 395 260 378" stroke-width="1.4" fill="none"/>
+            <path d="M 295 365 Q 298 388 300 413 Q 302 428 301 443 Q 300 453 294 454 Q 288 454 286 444 Q 285 430 286 410 Q 287 390 290 368" stroke-width="1.4" fill="none"/>
+            <path d="M 290 315 Q 320 310 340 300 Q 360 290 370 275 Q 380 260 375 248 Q 370 240 360 245 Q 350 252 345 262 Q 335 278 310 285" stroke-width="1" fill="none"/>
+            <path d="M 160 300 Q 140 310 128 325 Q 118 340 122 355 Q 126 368 136 370 Q 148 371 154 360 Q 160 348 158 335" stroke-width="1" fill="none"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE OFERECEMOS -->
+  <section class="offer" id="oferta">
+    <div class="section-eyebrow">O que Oferecemos</div>
+    <h2 class="section-title">Tudo o que precisa,<br>num só lugar.</h2>
+    <div class="offer-grid">
+      <div class="offer-card fade-in">
+        <div class="offer-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg>
+        </div>
+        <div class="offer-title">Investimento Inteligente</div>
+        <div class="offer-text">Planos de rendimento de 20% a 40% ao mês. Capital a trabalhar 24/7 com retornos quinzenais ou mensais directamente na sua conta.</div>
+      </div>
+      <div class="offer-card fade-in">
+        <div class="offer-icon blue">
+          <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="offer-title">Depósito via e-Mola</div>
+        <div class="offer-text">Deposite diretamente pelo e-Mola. Processo simples, confirmação rápida. O número oficial da plataforma está sempre visível no painel.</div>
+      </div>
+      <div class="offer-card fade-in">
+        <div class="offer-icon red">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+        </div>
+        <div class="offer-title">Microcrédito Acessível</div>
+        <div class="offer-text">Score de crédito construído pelo seu historial. Sem fiadores, sem burocracia. Aprovação instantânea para quem tem depósitos confirmados.</div>
+      </div>
+      <div class="offer-card fade-in">
+        <div class="offer-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="offer-title">Crescimento Contínuo</div>
+        <div class="offer-text">Painel com histórico de transações, rendimentos acumulados e estado dos investimentos. Gráficos em tempo real para acompanhar o crescimento.</div>
+      </div>
+      <div class="offer-card fade-in">
+        <div class="offer-icon blue">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="offer-title">Programa de Parceiros</div>
+        <div class="offer-text">Indique amigos e ganhe comissões automáticas. Quanto mais a sua rede cresce, maiores são as recompensas que recebe.</div>
+      </div>
+      <div class="offer-card fade-in">
+        <div class="offer-icon red">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="offer-title">Disponível 24/7</div>
+        <div class="offer-text">Plataforma sempre activa. Gerencie os seus fundos a qualquer hora, de qualquer lugar. Suporte prioritário para planos Gold e Elite.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCEIROS PROMO -->
+  <section id="parceiros-landing" style="background:var(--bg);padding:5rem 5vw;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <div>
+        <div class="section-eyebrow">Programa de Parceiros</div>
+        <h2 class="section-title">Partilhe o código.<br><em style="color:var(--gold);font-style:italic">Ganhe a recompensa.</em></h2>
+        <p style="font-size:0.9rem;color:var(--ivory-dim);line-height:1.75;margin:1.25rem 0 2rem">
+          Receba um código exclusivo <strong style="color:var(--ivory)">ANR-XXXXX</strong> e partilhe com quem conhece. Cada depósito confirmado com o seu código conta para a sua missão. Sem registos, sem inscrições — apenas depósitos confirmados.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:2rem">
+          <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.84rem;color:var(--ivory-dim)">
+            <span style="color:var(--gold);font-size:1rem">✓</span> 20 depósitos confirmados → <strong style="color:var(--ivory)">MT 1.500</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.84rem;color:var(--ivory-dim)">
+            <span style="color:var(--gold);font-size:1rem">✓</span> 100 depósitos confirmados → <strong style="color:var(--ivory)">MT 5.000</strong>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.84rem;color:var(--ivory-dim)">
+            <span style="color:var(--gold);font-size:1rem">✓</span> 300 depósitos confirmados → <strong style="color:var(--ivory)">MT 15.000</strong>
+          </div>
+        </div>
+        <button class="product-btn ripple-host" style="width:auto;padding:0.9rem 2rem" onclick="openModal('login')">Aderir ao Programa →</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div class="partner-card" style="grid-column:1/-1;background:var(--midnight);border-color:rgba(200,168,75,0.3)">
+          <div class="partner-card-label">Missão 1</div>
+          <div class="partner-card-value">20 depósitos</div>
+          <div style="font-size:0.7rem;color:var(--ivory-dim);margin:0.2rem 0">→</div>
+          <div class="partner-card-value" style="color:var(--gold)">MT 1.500</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-card-label">Missão 2</div>
+          <div class="partner-card-value small">50 dep.</div>
+          <div class="partner-card-value" style="font-size:1rem;color:var(--gold)">MT 3.000</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-card-label">Missão 3</div>
+          <div class="partner-card-value small">100 dep.</div>
+          <div class="partner-card-value" style="font-size:1rem;color:var(--gold)">MT 5.000</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-card-label">Missão 5</div>
+          <div class="partner-card-value small">200 dep.</div>
+          <div class="partner-card-value" style="font-size:1rem;color:var(--gold)">MT 10.000</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-card-label">Missão 6</div>
+          <div class="partner-card-value small">300 dep.</div>
+          <div class="partner-card-value" style="font-size:1rem;color:var(--gold)">MT 15.000</div>
+        </div>
+      </div>
+    </div>
+    <style>
+    @media(max-width:700px){
+      #parceiros-landing > div{grid-template-columns:1fr!important;gap:2rem!important;}
+    }
+    </style>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="produtos" style="background:var(--bg);">
+    <div class="products-header">
+      <div>
+        <div class="section-eyebrow">Planos de Investimento</div>
+        <h2 class="section-title">Escolha o seu<br>ritmo de crescimento.</h2>
+      </div>
+      <p style="font-size:0.86rem;color:var(--ivory-dim);max-width:260px;text-align:right;font-weight:300;line-height:1.65;">Capital bloqueado 15 dias. Após carência, levantamento livre a qualquer momento.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card blue-card fade-in">
+        <div class="product-apy">20%<span>/mês</span></div>
+        <div class="product-name">Plano Starter</div>
+        <ul class="product-features">
+          <li>Depósito mínimo: 200 MT</li>
+          <li>Rendimento a partir de 20% ao mês</li>
+          <li>Carência: 15 dias</li>
+          <li>Levantamentos livres</li>
+          <li>Aprovação automática</li>
+          <li>Score de crédito básico</li>
+        </ul>
+        <div class="product-divider"></div>
+        <button class="product-btn ripple-host" onclick="selectPlan('starter')">Selecionar Plano</button>
+      </div>
+      <div class="product-card featured fade-in">
+        <div class="product-apy">35%<span>/mês</span></div>
+        <div class="product-name">Plano Gold</div>
+        <ul class="product-features">
+          <li>Depósito mínimo: 2.000 MT</li>
+          <li>Rendimento a partir de 35% ao mês</li>
+          <li>Carência: 15 dias</li>
+          <li>Prioridade nos levantamentos</li>
+          <li>Acesso a crédito ampliado</li>
+          <li>Score de crédito premium</li>
+          <li>Suporte prioritário 24/7</li>
+        </ul>
+        <div class="product-divider"></div>
+        <button class="product-btn ripple-host" onclick="selectPlan('gold')">Selecionar Plano</button>
+      </div>
+      <div class="product-card red-card fade-in">
+        <div class="product-apy">40%<span>/mês</span></div>
+        <div class="product-name">Plano Elite</div>
+        <ul class="product-features">
+          <li>Depósito mínimo: 10.000 MT</li>
+          <li>Rendimento a partir de 40% ao mês</li>
+          <li>Carência: 15 dias</li>
+          <li>Gestor de conta dedicado</li>
+          <li>Crédito empresarial</li>
+          <li>Score institucional</li>
+          <li>Relatórios mensais detalhados</li>
+        </ul>
+        <div class="product-divider"></div>
+        <button class="product-btn ripple-host" onclick="selectPlan('elite')">Selecionar Plano</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DEPOSIT — apenas para utilizadores autenticados -->
+  <section class="deposit" id="depositar">
+    <div class="deposit-layout" style="align-items:center">
+      <div>
+        <div class="section-eyebrow">Depositar</div>
+        <h2 class="section-title">O seu primeiro passo<br>começa aqui.</h2>
+        <p style="font-size:0.88rem;color:var(--ivory-dim);line-height:1.7;margin-top:1rem;max-width:360px;">
+          Deposite via <strong style="color:var(--gold);font-weight:500;">e-Mola</strong> directamente no seu painel seguro. O formulário de depósito está disponível após iniciar sessão.
+        </p>
+      </div>
+      <div class="form-card glass-card" style="text-align:center;padding:3rem 2rem">
+        <div style="font-size:2.5rem;margin-bottom:1rem;opacity:0.6">🔒</div>
+        <div class="form-title">Área Reservada</div>
+        <div class="form-sub" style="margin-bottom:1.75rem">O formulário de depósito está disponível no seu painel pessoal. Inicie sessão para aceder.</div>
+        <button class="form-submit ripple-host" onclick="openModal('login')" style="margin-bottom:0.75rem">Entrar para Depositar</button>
+        <div style="font-size:0.75rem;color:var(--ivory-dim)">Não tem conta? <a onclick="closeModal('login');openModal('terms')" style="color:var(--gold);cursor:pointer">Registar-se gratuitamente</a></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LOANS -->
+  <section class="loans" id="credito">
+    <div class="loans-layout">
+      <div>
+        <div class="section-eyebrow">Microcrédito</div>
+        <h2 class="section-title">Crédito que nasce<br>do seu historial.</h2>
+        <p style="font-size:0.88rem;color:var(--ivory-dim);line-height:1.7;margin-top:1rem;max-width:360px;">
+          O seu Score de Crédito ANURA é construído automaticamente com cada depósito confirmado. Sem burocracia, sem fiadores.
+        </p>
+        <div class="locked-notice" id="loanNotice">
+          <strong style="color:var(--gold);display:block;margin-bottom:0.3rem;">Funcionalidade de Crédito Bloqueada</strong>
+          Efetue o seu primeiro depósito mínimo de 200 MT para desbloquear o seu Score de Crédito e aceder aos planos de financiamento.
+        </div>
+      </div>
+      <div>
+        <div class="loan-card glass-card" style="opacity:0.4;pointer-events:none;" id="loanCards">
+          <div class="credit-limit-label" style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(200,168,75,0.65);margin-bottom:0.65rem;">Crédito Disponível</div>
+          <div class="credit-limit-val" id="loanLimitLanding">5.000 <span>MT</span></div>
+          <div class="credit-badges">
+            <span class="credit-badge">Score-Based</span>
+            <span class="credit-badge">3.5% a.m.</span>
+            <span class="credit-badge">Premium</span>
+          </div>
+          <div class="loan-meta">
+            <div class="loan-meta-item"><div class="loan-meta-val">3.5%</div><div class="loan-meta-key">Taxa Mensal</div></div>
+            <div class="loan-meta-item"><div class="loan-meta-val">6 meses</div><div class="loan-meta-key">Prazo Máx.</div></div>
+            <div class="loan-meta-item"><div class="loan-meta-val" id="loanScoreDisp">Score 0</div><div class="loan-meta-key">Crédito</div></div>
+          </div>
+        </div>
+        <button class="product-btn ripple-host" id="btnLoan" style="width:100%;margin-top:0.75rem;opacity:0.4;" onclick="handleLoan()">Solicitar Empréstimo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 52 52" fill="none">
+            <rect width="52" height="52" rx="12" fill="url(#sg_footer)"/>
+            <path d="M14 34 L20 18 L26 28 L32 18 L38 34" stroke="#C8A84B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="26" cy="18" r="3" fill="#C8A84B"/>
+            <defs>
+              <linearGradient id="sg_footer" x1="0" y1="0" x2="52" y2="52">
+                <stop offset="0%" stop-color="#0B5D3B"/>
+                <stop offset="100%" stop-color="#052E2B"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          ANURA
+        </div>
+        <p class="footer-desc">Impulsionando o crescimento financeiro de moçambicanos através de tecnologia, transparência e confiança.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Plataforma</div>
+        <ul class="footer-links">
+          <li><a onclick="scrollSect('oferta')">O que Oferecemos</a></li>
+          <li><a onclick="openModal('login')" style="cursor:pointer">Depositar</a></li>
+          <li><a onclick="scrollSect('produtos')">Investimentos</a></li>
+          <li><a onclick="scrollSect('credito')">Microcrédito</a></li>
+          <li><a onclick="STATE.user?goTo('parceiros'):scrollSect('parceiros-landing')" style="cursor:pointer;color:var(--gold-light)">Programa de Parceiros</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Regulamento Interno</a></li>
+          <li><a href="#">Conformidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Suporte</div>
+        <ul class="footer-links">
+          <li><a href="#">Centro de Ajuda</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Email</a></li>
+          <li><a href="#">Reclamações</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 ANURA Fintech, Lda. Todos os direitos reservados. Maputo, Moçambique.</div>
+      <div class="footer-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Plataforma Segura SSL
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     DASHBOARD
+══════════════════════════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="dash-premium-header">
+    <button class="dash-hamburger" onclick="toggleDashSidebar()" aria-label="Abrir menu de navegação">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div>
+      <h1>Olá, <em id="dashName">—</em></h1>
+      <p id="dashDate">—</p>
+    </div>
+    <div class="dash-level-badge" id="dashNivelBadge">◆ BRONZE</div>
+  </div>
+
+  <div class="dash-tabs">
+    <button class="dash-tab active" onclick="dashTab('overview')">Visão Geral</button>
+    <button class="dash-tab" onclick="dashTab('invest')">Investimentos</button>
+    <button class="dash-tab" onclick="dashTab('credit')">Microcrédito</button>
+    <button class="dash-tab" onclick="dashTab('ops')">Operações</button>
+    <button class="dash-tab" onclick="dashTab('parceiros')">Parceiros</button>
+    <button class="dash-tab" onclick="dashTab('profile')">Perfil</button>
+  </div>
+
+  <!-- VISÃO GERAL -->
+  <div class="dash-tab-content active" id="tab-overview">
+    <div class="metrics-grid" id="metricsGrid">
+      <div class="metric-card glass-card featured">
+        <div class="metric-label">Saldo Disponível <span style="color:var(--success);font-size:0.6rem">●</span></div>
+        <div class="metric-value" id="dashSaldo" data-counter="0">0 <span>MT</span></div>
+        <div class="metric-change">Atualizado em tempo real</div>
+      </div>
+      <div class="metric-card glass-card">
+        <div class="metric-label">Capital Investido</div>
+        <div class="metric-value light" id="dashInvestido" data-counter="0">0 <span>MT</span></div>
+        <div class="metric-change neutral" id="metricApy">— rendimento médio</div>
+      </div>
+      <div class="metric-card glass-card blue-metric">
+        <div class="metric-label">Lucro Acumulado</div>
+        <div class="metric-value blue" id="dashLucro" data-counter="0">0 <span>MT</span></div>
+        <div class="metric-change blue-c" id="metricLucroPct">+0% rendimento</div>
+      </div>
+      <div class="metric-card glass-card">
+        <div class="metric-label">Score de Crédito</div>
+        <div class="metric-value light" id="dashScore" data-counter="0">0</div>
+        <div class="metric-change neutral" id="metricLimite">Limite — MT</div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-panel glass-card">
+        <div class="chart-header">
+          <div class="chart-title">Evolução do Saldo<strong id="chartBalanceTitle">Últimos 7 dias</strong></div>
+          <div class="chart-legend"><span class="leg-gold">Saldo total</span></div>
+        </div>
+        <svg class="chart-svg" id="chartBalance" viewBox="0 0 400 180" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="glass-card" style="padding:1.25rem">
+        <div class="chart-title" style="margin-bottom:0.9rem">Indicadores de Crescimento</div>
+        <div class="growth-indicators" id="growthIndicators">
+          <div class="growth-item glass-card" style="padding:0.9rem">
+            <div><div class="growth-item-label">Total Depositado</div><div class="growth-item-val" id="growthTotalDep">—</div></div>
+          </div>
+          <div class="growth-item glass-card" style="padding:0.9rem">
+            <div><div class="growth-item-label">Património Total</div><div class="growth-item-val" id="growthPatrimonio">—</div></div>
+          </div>
+          <div class="growth-item glass-card" style="padding:0.9rem">
+            <div><div class="growth-item-label">Nível ANURA</div><div class="growth-item-val" id="growthNivel" style="font-size:1.05rem;text-transform:uppercase">—</div></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="nivelProgress" style="width:0"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-panel glass-card">
+      <div class="dash-panel-title">Histórico Recente</div>
+      <ul class="tx-list" id="txList"><li class="skeleton skeleton-chart" style="height:55px;list-style:none"></li></ul>
+    </div>
+  </div>
+
+  <!-- INVESTIMENTOS -->
+  <div class="dash-tab-content" id="tab-invest">
+    <div class="invest-hero">
+      <div class="invest-hero-stat glass-card">
+        <div class="metric-label">Lucro Acumulado</div>
+        <div class="metric-value" id="invLucroTotal">0 <span>MT</span></div>
+        <div class="metric-change" id="invLucroChange">Rendimentos em curso</div>
+      </div>
+      <div class="invest-cycle-card glass-card">
+        <div class="metric-label" style="text-align:center;margin-bottom:0.75rem">Próximo Ciclo de Rendimento</div>
+        <div class="cycle-progress-ring">
+          <svg width="110" height="110" viewBox="0 0 110 110">
+            <circle class="cycle-ring-bg" cx="55" cy="55" r="50"/>
+            <circle class="cycle-ring-fill" id="cycleRing" cx="55" cy="55" r="50"/>
+          </svg>
+          <div class="cycle-center">
+            <div class="cycle-center-val" id="cycleDays">—</div>
+            <div class="cycle-center-label">dias</div>
+          </div>
+        </div>
+        <div class="cycle-bar-label"><span>Progresso</span><span id="cyclePct">0%</span></div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="cycleBar" style="width:0"></div></div>
+      </div>
+    </div>
+
+    <div class="chart-panel glass-card" style="margin-bottom:1.75rem">
+      <div class="chart-header">
+        <div class="chart-title">Evolução dos Investimentos<strong>Rendimentos diários</strong></div>
+        <div class="chart-legend"><span class="leg-emerald">Lucro estimado</span></div>
+      </div>
+      <svg class="chart-svg" id="chartInvest" viewBox="0 0 400 180" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="invest-cards-grid" id="investList"><div class="skeleton skeleton-metric"></div></div>
+
+    <div class="dash-panel glass-card">
+      <div class="dash-panel-title">Alocar Capital <span>Novo Investimento</span></div>
+      <div id="dashInvErr" class="form-error"></div>
+      <div id="dashInvOk" class="form-success"></div>
+      <div class="dash-form-row">
+        <div class="form-group">
+          <label class="form-label">Plano</label>
+          <select class="form-select" id="dashInvPlan">
+            <option value="starter">Starter — 20% ao mês (mín. 200 MT)</option>
+            <option value="gold">Gold — 35% ao mês (mín. 2.000 MT)</option>
+            <option value="elite">Elite — 40% ao mês (mín. 10.000 MT)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Valor a Alocar (MT)</label>
+          <input type="number" class="form-input" id="dashInvAmount" placeholder="Ex: 1000">
+        </div>
+      </div>
+      <button class="form-submit ripple-host" id="btnDashInv" onclick="dashInvest()">Alocar Capital</button>
+    </div>
+  </div>
+
+  <!-- MICROCRÉDITO -->
+  <div class="dash-tab-content" id="tab-credit">
+    <div class="credit-hero">
+      <div class="credit-limit-card glass-card">
+        <div class="credit-limit-label">Limite Disponível</div>
+        <div class="credit-limit-val" id="creditLimitVal">0 <span>MT</span></div>
+        <div class="credit-badges">
+          <span class="credit-badge">Score-Based</span>
+          <span class="credit-badge">3.5% a.m.</span>
+          <span class="credit-badge" id="creditBadgeStatus">Premium</span>
+        </div>
+        <p style="font-size:0.8rem;color:var(--ivory-dim);margin-top:1.1rem;line-height:1.6" id="creditNotice">
+          Efetue um depósito e-Mola confirmado para desbloquear o seu limite de crédito.
+        </p>
+      </div>
+      <div class="credit-simulator glass-card">
+        <div class="dash-panel-title">Simulador de Crédito</div>
+        <div class="form-group">
+          <label class="form-label">Valor Pretendido (MT)</label>
+          <input type="number" class="form-input" id="simLoanAmount" placeholder="Ex: 5000" oninput="updateLoanSimulator()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prazo (Meses)</label>
+          <select class="form-select" id="simLoanPrazo" onchange="updateLoanSimulator()">
+            <option value="3">3 meses</option>
+            <option value="6">6 meses</option>
+            <option value="12">12 meses</option>
+          </select>
+        </div>
+        <div class="simulator-result" id="simulatorResult">
+          <div class="simulator-result-row"><span>Prestação mensal</span><span id="simMensal">— MT</span></div>
+          <div class="simulator-result-row"><span>Total a pagar</span><span id="simTotal">— MT</span></div>
+          <div class="simulator-result-row"><span>Juros totais</span><span id="simJuros">— MT</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-panel glass-card">
+      <div class="dash-panel-title">Solicitar Empréstimo <span>Aprovação Instantânea</span></div>
+      <div id="dashLoanErr" class="form-error"></div>
+      <div id="dashLoanOk" class="form-success"></div>
+      <div class="dash-form-row">
+        <div class="form-group">
+          <label class="form-label">Valor (MT)</label>
+          <input type="number" class="form-input" id="dashLoanAmount" placeholder="Ex: 2000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Prazo (Meses)</label>
+          <select class="form-select" id="dashLoanPrazo">
+            <option value="3">3 meses</option>
+            <option value="6">6 meses</option>
+            <option value="12">12 meses</option>
+          </select>
+        </div>
+      </div>
+      <button class="form-submit ripple-host" id="btnDashLoan" onclick="dashLoan()">Pedir Empréstimo</button>
+    </div>
+  </div>
+
+  <!-- OPERAÇÕES -->
+  <div class="dash-tab-content" id="tab-ops">
+    <div class="deposit-stats-row" id="depositStatsRow" style="display:none;margin-bottom:1.75rem">
+      <div class="deposit-stat glass-card"><div class="deposit-stat-val" id="statTotalDep">0</div><div class="deposit-stat-label">Total Depositado</div></div>
+      <div class="deposit-stat glass-card"><div class="deposit-stat-val" id="statAprovados">0</div><div class="deposit-stat-label">Aprovados</div></div>
+      <div class="deposit-stat glass-card"><div class="deposit-stat-val" id="statPendentes">0</div><div class="deposit-stat-label">Em Análise</div></div>
+      <div class="deposit-stat glass-card"><div class="deposit-stat-val" id="statRejeitados">0</div><div class="deposit-stat-label">Rejeitados</div></div>
+    </div>
+
+    <div class="dash-panel glass-card" style="margin-bottom:1.75rem">
+      <div class="dash-panel-title">Depositar <span>Exclusivamente via e-Mola · 871631824</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start" class="dash-deposit-grid">
+        <div class="emola-hero-card" style="margin-top:0">
+          <div class="emola-header">
+            <div class="emola-header-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8A84B" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <div class="emola-header-title">Depósito via e-Mola</div>
+          </div>
+          <div class="emola-body">
+            <div class="emola-label">Número Oficial e-Mola</div>
+            <div class="emola-number">871631824</div>
+            <div class="emola-info-row"><span>Método Oficial</span><span>e-Mola</span></div>
+            <div class="emola-info-row"><span>Número</span><span>871631824</span></div>
+            <button class="btn-copy-emola" id="btnCopyDash" onclick="copyEmolaNumber('btnCopyDash','copyFeedbackDash')">Copiar Número</button>
+            <div class="copy-feedback" id="copyFeedbackDash">Número copiado com sucesso.</div>
+          </div>
+        </div>
+        <div>
+          <div id="dashDepErr" class="form-error"></div>
+          <div id="dashDepOk" class="form-success"></div>
+          <div class="form-group">
+            <label class="form-label">Valor Depositado (MT)</label>
+            <input type="number" class="form-input" id="dashDepAmount" placeholder="Mínimo 200 MT" min="200">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Referência</label>
+            <input type="text" class="form-input" id="dashDepReferencia" placeholder="Referência da transação e-Mola">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Código do Parceiro <span style="opacity:0.5;text-transform:none;letter-spacing:0">(Opcional)</span></label>
+            <input type="text" class="form-input" id="dashDepParceiro" placeholder="Código do comissionista">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Comprovativo</label>
+            <div class="file-upload-zone" id="dashFileZone" onclick="$('dashDepFile').click()">
+              <input type="file" id="dashDepFile" accept="image/*,.pdf" onchange="onFileSelect('dashDepFile','dashFileZone','dashFileName')">
+              <div class="file-upload-text">Selecionar Ficheiro</div>
+              <div class="file-upload-name" id="dashFileName"></div>
+            </div>
+          </div>
+          <button class="form-submit ripple-host" id="btnDashDep" onclick="dashDeposit()">Enviar Comprovativo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-panel glass-card">
+      <div class="dash-panel-title">Levantar <span>Via e-Mola</span></div>
+      <div id="dashWdErr" class="form-error"></div>
+      <div id="dashWdOk" class="form-success"></div>
+      <div class="form-group">
+        <label class="form-label">Valor a Levantar (MT)</label>
+        <input type="number" class="form-input" id="dashWdAmount" placeholder="Ex: 500">
+      </div>
+      <p style="font-size:0.8rem;color:rgba(246,244,239,0.38);line-height:1.6;margin-bottom:1.25rem;">
+        Fundos depositados via e-Mola em 2 minutos. Capital em carência (menos de 15 dias) não pode ser levantado.
+      </p>
+      <button class="form-submit ripple-host" id="btnDashWd" onclick="dashWithdraw()">Solicitar Levantamento</button>
+    </div>
+  </div>
+
+  <!-- PARCEIROS TAB (embedded in dashboard) -->
+  <div class="dash-tab-content" id="tab-parceiros">
+    <div id="dashParceirosContent"><div style="color:var(--ivory-dim);padding:2rem 0">A carregar...</div></div>
+  </div>
+
+  <!-- PERFIL TAB -->
+  <div class="dash-tab-content" id="tab-profile">
+    <div class="dash-panel glass-card" style="max-width:560px">
+      <div class="dash-panel-title">Perfil <span>Dados da Conta</span></div>
+
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" onclick="$('profilePhotoInput').click()" title="Alterar foto">
+          <img id="profileAvatarImg" src="" alt="" style="display:none">
+          <div class="profile-avatar-placeholder" id="profileAvatarPlaceholder">👤</div>
+          <div class="profile-avatar-overlay">Alterar</div>
+        </div>
+        <input type="file" id="profilePhotoInput" accept="image/*" style="display:none" onchange="onProfilePhotoSelect()">
+        <div class="profile-name-display" id="profileNameDisplay">—</div>
+        <div class="profile-email-display" id="profileEmailDisplay">—</div>
+      </div>
+
+      <div id="profileErr" class="form-error"></div>
+      <div id="profileOk" class="form-success"></div>
+
+      <div class="profile-fields">
+        <div class="form-group">
+          <label class="form-label">Nome Completo</label>
+          <input type="text" class="form-input" id="profileNome" placeholder="O seu nome">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefone</label>
+          <input type="tel" class="form-input" id="profileTelefone" placeholder="+258 84 000 0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email <span style="opacity:0.4;font-size:0.7rem;text-transform:none;letter-spacing:0">(não editável)</span></label>
+          <input type="email" class="form-input" id="profileEmail" disabled style="opacity:0.45;cursor:not-allowed">
+        </div>
+        <button class="form-submit ripple-host" id="btnSaveProfile" onclick="saveProfile()" style="margin-top:0.5rem">Guardar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (mobile only) -->
+  <div class="dash-bottom-nav" id="dashBottomNav">
+    <div class="dash-bottom-nav-inner">
+      <button class="dash-bnav-item active" id="bnav-overview" onclick="dashTab('overview')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Início
+      </button>
+      <button class="dash-bnav-item" id="bnav-invest" onclick="dashTab('invest')">
+        <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Investir
+      </button>
+      <button class="dash-bnav-item" id="bnav-ops" onclick="dashTab('ops')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Operações
+      </button>
+      <button class="dash-bnav-item" id="bnav-parceiros" onclick="dashTab('parceiros')">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Parceiros
+      </button>
+      <button class="dash-bnav-item" id="bnav-profile" onclick="dashTab('profile')">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Perfil
+      </button>
+    </div>
+  </div>
+</div>
+
+
+══════════════════════════════════════════════════════════ -->
+<div id="page-parceiros" class="page">
+  <div id="parceirosContent">A carregar...</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ADMIN PANEL
+══════════════════════════════════════════════════════════ -->
+<div id="page-admin" class="page">
+  <h2 class="section-title" style="margin-bottom:1.75rem;">Painel de <em style="font-style:italic;color:var(--gold);">Administração</em></h2>
+  <div class="admin-tabs">
+    <button class="admin-tab active" onclick="adminTab('users')">Utilizadores</button>
+    <button class="admin-tab" onclick="adminTab('txs')">Transações</button>
+    <button class="admin-tab" onclick="adminTab('deposits')">Depósitos</button>
+    <button class="admin-tab" onclick="adminTab('parceiros')">Parceiros</button>
+    <button class="admin-tab" onclick="adminTab('pagamentos')">Pagamentos</button>
+  </div>
+  <div id="adminContent">A carregar...</div>
+</div>
+
+<!-- CONNECTION ERROR PAGE -->
+<div id="page-error" class="page">
+  <div class="error-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 11a1 1 0 0 1-1-1V8a1 1 0 0 1 2 0v4a1 1 0 0 1-1 1zm0 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+  </div>
+  <div class="error-title">Instabilidade Temporária</div>
+  <div class="error-desc">
+    Não foi possível estabelecer ligação com os nossos servidores. Isto é geralmente temporário — verifique a sua ligação à internet e tente novamente em instantes.
+  </div>
+  <button class="error-retry" onclick="retryConnection()">Tentar Novamente</button>
+  <p style="margin-top:1.25rem;font-size:0.78rem;color:var(--ivory-dim)">Se o problema persistir, aguarde alguns minutos ou contacte o suporte.</p>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════════════════ -->
+
+<!-- TERMS -->
+<div class="modal-overlay" id="modalTerms">
+  <div class="modal terms-modal">
+    <button class="modal-close" onclick="closeModal('terms')">×</button>
+    <div class="modal-title">Termos de Compromisso</div>
+    <div class="modal-sub">Leia e aceite os termos antes de criar a sua conta</div>
+    <div class="terms-body">
+      <strong>TERMOS DE COMPROMISSO, DIRETRIZES DE UTILIZAÇÃO TECNOLÓGICA, POLÍTICAS OPERACIONAIS, CONTRATO DE ADESÃO UNIFICADO E REGULAMENTO INTERNO DE ISENÇÃO DE RESPONSABILIDADE CIVIL E PENAL</strong><br><br>
+      <strong>CONTRATO COMPLEMENTAR DE BLINDAGEM DE ARQUITETURA LÓGICA E SIMULAÇÃO DE INTERFACE — SÉRIE ANURA-ACADEMIC-2026</strong><br><br>
+      <strong>PREÂMBULO</strong>: Por meio do presente instrumento e na melhor forma de direito, a arquitetura de código-fonte estruturada, os scripts interpretados do lado do cliente e os bancos de dados voláteis localizados na nuvem, doravante denominados como "PLATAFORMA ANURA", e o utilizador, internauta, desenvolvedor visitante, estudante ou testador de sistemas celebram, acordam e ratificam, de forma livre, espontânea, plenamente informada, irrevogável, irretratável e incondicional, todas as cláusulas aqui dispostas.<br><br>
+      <strong>CAPÍTULO I — NATUREZA DO SOFTWARE</strong><br>
+      Art. 1º — O presente regulamento define os limites operacionais do ecossistema ANURA, uma aplicação web prototipada para demonstração de competências de engenharia de software.<br><br>
+      Art. 2º — A PLATAFORMA ANURA opera em ambiente sandbox isolado de qualquer rede de liquidação financeira real. Não integra APIs do Banco de Moçambique, M-Pesa, e-Mola, mKesh, bancos comerciais ou outras instituições de crédito.<br><br>
+      <strong>CAPÍTULO II — FLUXOS DE DEPÓSITO SIMULADO</strong><br>
+      Art. 4º — A seção de "Efectuar Depósito" é um motor de simulação que analisa strings que emulam mensagens SMS de confirmação de transações financeiras.<br>
+      Art. 5º — O número telefónico 871631824 exibido nos depósitos actua como marcador de posição (placeholder) figurativo dentro da simulação técnica.<br><br>
+      <strong>CAPÍTULO III — PROGRAMA DE PARCEIROS</strong><br>
+      Art. 7º — O Programa de Parceiros permite a utilizadores simular a gestão de redes de afiliados através de códigos alfanuméricos únicos.<br>
+      Art. 8º — A libertação de bónus corporativos está vinculada a lotes fechados de exactamente 50 novos registos de utilizadores indicados.<br><br>
+      <strong>CAPÍTULO VI — ISENÇÕES ABSOLUTAS DE RESPONSABILIDADE</strong><br>
+      Art. 17º — Os criadores, programadores e administradores da PLATAFORMA ANURA estão inteiramente exonerados de qualquer responsabilidade civil, criminal, penal ou administrativa relativamente a acções ou omissões dos utilizadores.<br>
+      Art. 18º — Esta plataforma foi concebida, desenhada e publicada estritamente para fins de entretenimento, simulação técnica e demonstração de portefólio académico.<br>
+      Art. 19º — O sistema ANURA não utiliza, não processa, não retém, não recebe, não armazena, não gerencia, não manuseia, não intermedia e não movimenta dinheiro real.<br><br>
+      <strong>CAPÍTULO VII — ISENÇÃO DE RESPONSABILIDADE JURÍDICA</strong><br>
+      Art. 21º — A PLATAFORMA ANURA não é uma instituição financeira, banco comercial, sociedade de crédito, cooperativa de poupança, corretora de valores mobiliários, nem plataforma de negociação de ativos autorizada pelo Banco de Moçambique.<br>
+      Art. 22º — O UTILIZADOR é expressamente advertido de que o preenchimento de formulários usando números telefónicos reais (M-Pesa, e-Mola, mKesh) é realizado sob sua inteira conta e risco.<br><br>
+      <strong>CAPÍTULO IX — DISPOSIÇÕES FINAIS</strong><br>
+      Art. 29º — Para dirimir quaisquer dúvidas, controvérsias ou litígios, as partes elegem, em caráter definitivo e exclusivo, o foro da Comarca da Cidade de Maputo, República de Moçambique.
+    </div>
+    <div class="terms-accept-row">
+      <input type="checkbox" id="termsCheck" onchange="$('btnAcceptTerms').disabled=!this.checked">
+      <label for="termsCheck">Li e aceito os Termos de Compromisso e Políticas da ANURA</label>
+    </div>
+    <button class="form-submit ripple-host" id="btnAcceptTerms" disabled onclick="acceptTermsAndRegister()">Aceitar e Criar Conta</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="modal-overlay" id="modalLogin">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">×</button>
+    <div class="modal-title">Entrar</div>
+    <div class="modal-sub">Aceda à sua conta ANURA</div>
+    <div id="loginErr" class="form-error"></div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" id="loginEmail" placeholder="o.seu@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Palavra-passe</label>
+      <input type="password" class="form-input" id="loginPass" placeholder="••••••••">
+    </div>
+    <button class="form-submit ripple-host" id="btnLogin" onclick="doLogin()">Entrar na Conta</button>
+    <div class="modal-switch">Não tem conta? <a onclick="closeModal('login');openModal('terms')">Registar-se gratuitamente</a></div>
+  </div>
+</div>
+
+<!-- REGISTER (shown after accepting terms) -->
+<div class="modal-overlay" id="modalRegister">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('register')">×</button>
+    <div class="modal-title">Criar Conta</div>
+    <div class="modal-sub">Junte-se à ANURA Fintech</div>
+    <div id="regErr" class="form-error"></div>
+    <div id="regOk" class="form-success"></div>
+    <div class="form-group">
+      <label class="form-label">Nome Completo</label>
+      <input type="text" class="form-input" id="regNome" placeholder="Seu nome">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" id="regEmail" placeholder="o.seu@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Telefone</label>
+      <input type="tel" class="form-input" id="regTel" placeholder="+258 84 000 0000">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Palavra-passe</label>
+      <input type="password" class="form-input" id="regPass" placeholder="Mínimo 8 caracteres">
+    </div>
+    <button class="form-submit ripple-host" id="btnReg" onclick="doRegister()">Criar Conta Grátis</button>
+    <div class="modal-switch">Já tem conta? <a onclick="closeModal('register');openModal('login')">Entrar</a></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT — COMPLETO
+══════════════════════════════════════════════════════════ -->
+<script>
+const EMOLA_NUMERO = '871631824';
+let STATE = {
+  user: null,
+  token: localStorage.getItem('anura_token') || null,
+  privacyMode: localStorage.getItem('anura_privacy') === 'true'
+};
+
+const $ = id => document.getElementById(id);
+
+// ── TOAST ─────────────────────────────────────────────────────
+function showToast(msg, duration=4500) {
+  const t = $('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// ── LOADING ───────────────────────────────────────────────────
+function setLoading(btnId, loading, text='') {
+  const btn = $(btnId);
+  if (!btn) return;
+  btn.disabled = loading;
+  if (loading) btn.innerHTML = `<span class="spinner"></span>${text||'A processar...'}`;
+  else btn.innerHTML = text;
+}
+
+function showErr(id, msg) {
+  const el = $(id); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 6000);
+}
+
+function showOk(id, msg) {
+  const el = $(id); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 6000);
+}
+
+// ── FORMAT ────────────────────────────────────────────────────
+function fmtMT(val) {
+  return Number(val).toLocaleString('pt-MZ', { minimumFractionDigits:2, maximumFractionDigits:2 });
+}
+function fmtDate(d) {
+  return new Date(d).toLocaleString('pt-MZ', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+const ESTADO_LABEL = {
+  pendente:'Em análise', confirmado:'Aprovado', rejeitado:'Rejeitado',
+  a_caminho:'A caminho', depositado:'Depositado'
+};
+function estadoLabel(estado) { return ESTADO_LABEL[estado] || estado.replace('_',' '); }
+
+// ── EMOLA COPY ────────────────────────────────────────────────
+async function copyEmolaNumber(btnId, feedbackId) {
+  try { await navigator.clipboard.writeText(EMOLA_NUMERO); }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = EMOLA_NUMERO; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }
+  const btn = $(btnId), fb = $(feedbackId);
+  if (btn) { btn.classList.add('copied'); btn.textContent = 'Copiado!'; setTimeout(()=>{btn.classList.remove('copied');btn.textContent='Copiar Número';},2500); }
+  if (fb) { fb.classList.add('show'); setTimeout(()=>fb.classList.remove('show'),3000); }
+  showToast('Número e-Mola copiado com sucesso.');
+}
+
+// ── FILE ──────────────────────────────────────────────────────
+function onFileSelect(inputId, zoneId, nameId) {
+  const input = $(inputId), zone = $(zoneId), nameEl = $(nameId);
+  if (!input?.files?.length) return;
+  const file = input.files[0];
+  if (file.size > 5*1024*1024) { showToast('Ficheiro demasiado grande. Máximo 5 MB.'); input.value=''; return; }
+  zone?.classList.add('has-file');
+  if (nameEl) nameEl.textContent = file.name;
+}
+function readFileAsBase64(file) {
+  return new Promise((res, rej) => {
+    const reader = new FileReader();
+    reader.onload = () => res(reader.result);
+    reader.onerror = rej;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────
+function goTo(page) {
+  closeDashSidebar();
+  closeMobileMenu();
+
+  // Route protection: authenticated users cannot access landing page
+  // (unless explicitly logging out — doLogout handles that directly)
+  if (page === 'landing' && STATE.user) {
+    // Silently redirect to dashboard instead
+    page = STATE.user.role === 'admin' ? 'admin' : 'dashboard';
+  }
+
+  // 'parceiros' já não é uma página própria — era um ecrã paralelo
+  // (page-parceiros) que nunca chegava a ser populado quando acedido
+  // a partir do dashboard, porque o separador "Parceiros" do dashboard
+  // usa um contentor diferente (dashParceirosContent). Centralizamos
+  // tudo na aba do dashboard, que é a que de facto tem dados ligados.
+  if (page === 'parceiros') {
+    if (!STATE.user) { page = 'landing'; }
+    else { goTo(STATE.user.role === 'admin' ? 'admin' : 'dashboard'); dashTab('parceiros'); return; }
+  }
+
+  const current = document.querySelector('.page.active');
+  const target  = document.getElementById(`page-${page}`);
+  if (!target || target === current) { window.scrollTo(0,0); return; }
+
+  if (current) {
+    current.classList.add('leaving');
+    current.addEventListener('animationend', () => current.classList.remove('active','leaving'), { once:true });
+  }
+  target.classList.add('active');
+  window.scrollTo(0,0);
+
+  // Entrar no dashboard ou no painel de admin deve sempre mostrar
+  // a Visão Geral primeiro — independentemente de qual separador
+  // estava aberto da última vez que o utilizador lá esteve.
+  if (page === 'dashboard') { resetDashboardToOverview(); loadDashboard(); }
+  if (page === 'admin') { loadAdminUsers(); }
+  loadNotifications();
+}
+
+// ── CONNECTION ERROR ────────────────────────────────────────────
+function showConnectionError() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const errPage = document.getElementById('page-error');
+  if (errPage) errPage.classList.add('active');
+}
+
+async function retryConnection() {
+  const btn = document.querySelector('.error-retry');
+  if (btn) { btn.disabled = true; btn.textContent = 'A verificar…'; }
+  try {
+    await api('GET', '/api/auth/perfil');
+    // Connection restored — go to dashboard if logged in
+    if (btn) { btn.disabled = false; btn.textContent = 'Tentar Novamente'; }
+    goTo(STATE.user?.role === 'admin' ? 'admin' : 'dashboard');
+  } catch (err) {
+    if (btn) { btn.disabled = false; btn.textContent = 'Tentar Novamente'; }
+    showToast('Servidor ainda indisponível. Tente novamente em breve.');
+  }
+}
+
+function scrollSect(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ── MOBILE MENU ───────────────────────────────────────────────
+function toggleMobileMenu() {
+  $('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  $('mobileMenu').classList.remove('open');
+}
+document.addEventListener('click', e => {
+  const menu = $('mobileMenu');
+  const ham = document.querySelector('.nav-hamburger');
+  if (menu?.classList.contains('open') && !menu.contains(e.target) && !ham?.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+// ── DASHBOARD SIDEBAR (mobile) ─────────────────────────────────
+function toggleDashSidebar() {
+  $('dashSidebar')?.classList.toggle('open');
+  $('dashSidebarOverlay')?.classList.toggle('open');
+}
+function closeDashSidebar() {
+  $('dashSidebar')?.classList.remove('open');
+  $('dashSidebarOverlay')?.classList.remove('open');
+}
+// Usado pelos itens do sidebar: navega para o separador e fecha o
+// menu a seguir, para não deixar o painel aberto sobre o conteúdo.
+function dashTabFromSidebar(tab) {
+  dashTab(tab);
+  closeDashSidebar();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDashSidebar();
+});
+
+// ── MODALS ────────────────────────────────────────────────────
+function openModal(name) {
+  $(`modal${name.charAt(0).toUpperCase()+name.slice(1)}`).classList.add('open');
+}
+function closeModal(name) {
+  $(`modal${name.charAt(0).toUpperCase()+name.slice(1)}`).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+
+// ── TERMS FLOW ────────────────────────────────────────────────
+function acceptTermsAndRegister() {
+  closeModal('terms');
+  $('termsCheck').checked = false;
+  $('btnAcceptTerms').disabled = true;
+  openModal('register');
+}
+
+// ── API ───────────────────────────────────────────────────────
+const MSG_SEM_LIGACAO  = 'Não foi possível ligar ao servidor. Verifique a sua ligação à internet e tente novamente.';
+const MSG_DEMORA       = 'O servidor demorou demasiado tempo a responder. Tente novamente.';
+const MSG_ERRO_GENERICO = 'Ocorreu um erro inesperado. Por favor, tente novamente dentro de instantes.';
+
+async function api(method, path, body, timeoutMs = 20000) {
+  const headers = { 'Content-Type':'application/json' };
+  if (STATE.token) headers['Authorization'] = `Bearer ${STATE.token}`;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  let res;
+  try {
+    res = await fetch(path, {
+      method, headers, credentials:'include',
+      body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal
+    });
+  } catch (networkErr) {
+    throw new Error(networkErr.name === 'AbortError' ? MSG_DEMORA : MSG_SEM_LIGACAO);
+  } finally {
+    clearTimeout(timer);
+  }
+
+  // Nunca assumir que o corpo da resposta é JSON válido — se vier
+  // vazio (queda de ligação, proxy, reinício do servidor) ou em
+  // HTML (erro de outra camada), evitamos o erro cru do browser
+  // "Unexpected end of JSON input" e mostramos uma mensagem séria.
+  let raw = '';
+  try { raw = await res.text(); } catch { /* ignora */ }
+
+  let data = null;
+  if (raw) {
+    try { data = JSON.parse(raw); } catch { data = null; }
+  }
+
+  if (data === null) {
+    if (!res.ok) { const e = new Error(MSG_ERRO_GENERICO); e.status = res.status; throw e; }
+    data = {};
+  }
+
+  if (!res.ok) { const e = new Error(data.erro || MSG_ERRO_GENERICO); e.status = res.status; throw e; }
+  return data;
+}
+
+// ── NAV UPDATE ────────────────────────────────────────────────
+function updateNav() {
+  if (STATE.user) {
+    $('navGuest').style.display = 'none';
+    $('navUser').style.display = 'flex';
+    $('navUserName').textContent = STATE.user.nome?.split(' ')[0] || STATE.user.email;
+  } else {
+    $('navGuest').style.display = 'block';
+    $('navUser').style.display = 'none';
+  }
+}
+
+// ── AUTH ──────────────────────────────────────────────────────
+async function doLogin() {
+  const email = $('loginEmail').value.trim();
+  const pass  = $('loginPass').value;
+  if (!email||!pass) { showErr('loginErr','Preencha o email e a palavra-passe.'); return; }
+
+  // NOTA: existia aqui um "login especial de administrador" que chamava
+  // /api/auth/admin-especial com a palavra-passe fixa "admAnuracheck" —
+  // essa rota dava um token de admin válido sem verificar senha nenhuma
+  // (bypass de autenticação) e foi removida do backend por segurança.
+  // O acesso de administrador faz-se agora exclusivamente pelo login
+  // normal abaixo, com uma conta cujo "role" seja 'admin' na base de
+  // dados — o redirecionamento para o painel admin já está tratado
+  // mais abaixo (goTo(data.user.role==='admin'?'admin':'dashboard')).
+
+  setLoading('btnLogin', true, 'A entrar...');
+  try {
+    const data = await api('POST','/api/auth/login',{email, password:pass});
+    STATE.token = data.token; STATE.user = data.user;
+    localStorage.setItem('anura_token', data.token);
+    closeModal('login'); updateNav();
+    showToast(`Bem-vindo, <strong>${data.user.nome.split(' ')[0]}</strong>`);
+    loadNotifications();
+    goTo(data.user.role==='admin'?'admin':'dashboard');
+  } catch(err) { showErr('loginErr', err.message); }
+  finally { setLoading('btnLogin', false, 'Entrar na Conta'); }
+}
+
+async function doRegister() {
+  const nome  = $('regNome').value.trim();
+  const email = $('regEmail').value.trim();
+  const tel   = $('regTel').value.trim();
+  const pass  = $('regPass').value;
+  if (!nome||!email||!tel||!pass) { showErr('regErr','Preencha todos os campos.'); return; }
+  if (pass.length<8) { showErr('regErr','A palavra-passe deve ter mínimo 8 caracteres.'); return; }
+  setLoading('btnReg', true, 'A criar conta...');
+  try {
+    const data = await api('POST','/api/auth/registar',{nome, email, telefone:tel, password:pass});
+    STATE.token = data.token; STATE.user = data.user;
+    localStorage.setItem('anura_token', data.token);
+    showOk('regOk','Conta criada! A redirecionar...');
+    updateNav();
+    setTimeout(() => { closeModal('register'); goTo('dashboard'); }, 1200);
+  } catch(err) { showErr('regErr', err.message); }
+  finally { setLoading('btnReg', false, 'Criar Conta Grátis'); }
+}
+
+async function doLogout() {
+  try { await api('POST','/api/auth/logout'); } catch {}
+  STATE.user = null; STATE.token = null;
+  localStorage.removeItem('anura_token');
+  updateNav();
+  // Directly show landing — this is the one permitted path back
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const lp = document.getElementById('page-landing');
+  if (lp) lp.classList.add('active');
+  window.scrollTo(0,0);
+  showToast('Sessão encerrada com segurança.');
+}
+
+// ── NOTIFICATIONS ─────────────────────────────────────────────
+function toggleNotifPanel() {
+  const panel = $('notifPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) loadNotifications();
+}
+async function loadNotifications() {
+  if (!STATE.token) return;
+  try {
+    const data = await api('GET','/api/notificacoes');
+    const badge = $('notifBadge');
+    if (data.naoLidas>0) { badge.style.display='flex'; badge.textContent=data.naoLidas>9?'9+':data.naoLidas; }
+    else { badge.style.display='none'; }
+    const list = $('notifList');
+    if (!data.notificacoes?.length) { list.innerHTML='<div class="notif-empty">Sem notificações.</div>'; return; }
+    list.innerHTML = data.notificacoes.map(n=>`
+      <div class="notif-item ${n.lida?'':'unread'}">
+        <div class="notif-item-title">${n.titulo}</div>
+        <div class="notif-item-msg">${n.mensagem}</div>
+        <div class="notif-item-time">${fmtDate(n.criadoEm)}</div>
+      </div>`).join('');
+  } catch {}
+}
+async function markNotifsRead() {
+  try { await api('PUT','/api/notificacoes/marcar-lidas'); loadNotifications(); } catch {}
+}
+document.addEventListener('click', e => {
+  const panel = $('notifPanel'), btn = $('btnNotif');
+  if (panel?.classList.contains('open') && !panel.contains(e.target) && !btn?.contains(e.target)) {
+    panel.classList.remove('open');
+  }
+});
+
+async function handleLoan() {
+  if (!STATE.user) { openModal('login'); return; }
+  goTo('dashboard'); dashTab('credit');
+  setTimeout(() => $('dashLoanAmount')?.focus(), 400);
+}
+
+function selectPlan(plan) {
+  if (!STATE.user) { openModal('login'); return; }
+  goTo('dashboard'); dashTab('invest');
+  setTimeout(() => { const sel = $('dashInvPlan'); if(sel) sel.value=plan; $('dashInvAmount')?.focus(); }, 400);
+}
+
+// ── SPLASH ────────────────────────────────────────────────────
+function initSplash() {
+  const particles = $('splashParticles');
+  if (particles) {
+    for (let i=0;i<14;i++) {
+      const p = document.createElement('div'); p.className='splash-particle';
+      p.style.left=`${10+Math.random()*80}%`; p.style.top=`${40+Math.random()*30}%`;
+      p.style.animationDelay=`${Math.random()*1.2}s`; particles.appendChild(p);
+    }
+  }
+  // Antes, o splash escondia-se sempre exatamente aos 1.9s, por tempo
+  // e não por conclusão real do carregamento — se a verificação de
+  // sessão/dados demorasse mais que isso (rede lenta, "cold start" da
+  // base de dados), a tela ficava visivelmente em branco por baixo do
+  // splash assim que ele desaparecesse. Agora o splash só esconde
+  // quando hideSplash() é chamado a partir do fim de init() — com um
+  // mínimo de 900ms (evita um "flash" se tudo responder muito rápido)
+  // e um máximo de segurança de 6s (nunca fica bloqueado para sempre,
+  // mesmo que algo corra mal de forma inesperada).
+  window.__splashMinTimer = new Promise(r => setTimeout(r, 900));
+  window.__splashMaxTimer = setTimeout(() => hideSplash(), 6000);
+}
+
+function hideSplash() {
+  clearTimeout(window.__splashMaxTimer);
+  (window.__splashMinTimer || Promise.resolve()).then(() => {
+    $('splash')?.classList.add('hide');
+  });
+}
+
+// ── DASH TABS ─────────────────────────────────────────────────
+// Lista completa — antes só tinha 4 dos 6 separadores, o que
+// desalinhava o estado "active" dos botões ao clicar em Parceiros
+// ou Perfil (o botão activo ficava errado, embora o conteúdo mudasse).
+const DASH_TABS = ['overview','invest','credit','ops','parceiros','profile'];
+
+function dashTab(tab) {
+  if (!DASH_TABS.includes(tab)) tab = 'overview';
+
+  document.querySelectorAll('.dash-tab').forEach((t,i) => t.classList.toggle('active', DASH_TABS[i]===tab));
+  document.querySelectorAll('.dash-bnav-item').forEach(b => b.classList.remove('active'));
+  $(`bnav-${tab}`)?.classList.add('active');
+  document.querySelectorAll('.dash-sidebar-item').forEach(b => b.classList.remove('active'));
+  $(`dsb-${tab}`)?.classList.add('active');
+
+  const current = document.querySelector('.dash-tab-content.active');
+  const next    = $(`tab-${tab}`);
+  if (!next || next === current) { window.scrollTo(0,0); return; }
+
+  // Transição cross-fade suave entre separadores em vez do corte
+  // instantâneo anterior (troca de classes sem qualquer transição).
+  if (current) {
+    current.classList.add('leaving');
+    current.addEventListener('animationend', () => {
+      current.classList.remove('active','leaving');
+    }, { once: true });
+  }
+  next.classList.add('active');
+  window.scrollTo(0,0);
+
+  // Cada separador com dados próprios carrega-os ao ser aberto —
+  // antes a tab "Parceiros" não chamava nenhum loader e ficava
+  // presa no "A carregar..." estático escrito no HTML.
+  if (tab === 'parceiros') loadDashParceiros();
+  if (tab === 'profile')   loadProfileTab();
+}
+
+// Repõe sempre a Visão Geral como ponto de entrada do dashboard —
+// chamado a partir do login, registo e arranque da app, nunca a
+// partir de cliques manuais nos separadores (esses usam dashTab diretamente).
+function resetDashboardToOverview() {
+  document.querySelectorAll('.dash-tab-content').forEach(c => c.classList.remove('active','leaving'));
+  document.querySelectorAll('.dash-tab').forEach((t,i) => t.classList.toggle('active', DASH_TABS[i]==='overview'));
+  document.querySelectorAll('.dash-bnav-item').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.dash-sidebar-item').forEach(b => b.classList.remove('active'));
+  $('bnav-overview')?.classList.add('active');
+  $('dsb-overview')?.classList.add('active');
+  $('tab-overview')?.classList.add('active');
+}
+
+// ── COUNTER ANIMATION ─────────────────────────────────────────
+function animateCounter(el, target) {
+  if (!el) return;
+  const isScore = el.id==='dashScore';
+  const dur=900; const start=performance.now();
+  const from=parseFloat(el.dataset.counter)||0;
+  function tick(now) {
+    const p=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    const val=from+(target-from)*ease;
+    el.dataset.counter=val;
+    if(isScore) el.textContent=Math.round(val);
+    else el.innerHTML=`${fmtMT(val)} <span>MT</span>`;
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ── CHART ─────────────────────────────────────────────────────
+function renderTradingChart(svgId, points, opts={}) {
+  const svg=$(svgId); if(!svg||!points?.length) return;
+  const W=400,H=180,pad={t:16,r:14,b:26,l:14};
+  const vals=points.map(p=>p.value);
+  const min=Math.min(...vals)*0.95; const max=Math.max(...vals)*1.05||1;
+  const range=max-min||1;
+  const coords=points.map((p,i)=>({
+    x:pad.l+(i/Math.max(points.length-1,1))*(W-pad.l-pad.r),
+    y:pad.t+(1-(p.value-min)/range)*(H-pad.t-pad.b),
+    label:p.label
+  }));
+  const lineD=coords.map((c,i)=>`${i?'L':'M'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+  const areaD=`${lineD} L${coords[coords.length-1].x},${H-pad.b} L${coords[0].x},${H-pad.b} Z`;
+  const gridLines=[0.25,0.5,0.75].map(r=>`<line class="chart-grid-line" x1="${pad.l}" y1="${pad.t+r*(H-pad.t-pad.b)}" x2="${W-pad.r}" y2="${pad.t+r*(H-pad.t-pad.b)}"/>`).join('');
+  const dots=coords.map((c,i)=>`<circle class="chart-dot" cx="${c.x}" cy="${c.y}" r="3" style="animation-delay:${0.6+i*0.08}s"/>`).join('');
+  const labels=coords.filter((_,i)=>i%Math.ceil(coords.length/5)===0||i===coords.length-1).map(c=>`<text x="${c.x}" y="${H-6}" fill="rgba(246,244,239,0.28)" font-size="9" font-family="Inter" text-anchor="middle">${c.label}</text>`).join('');
+  const gradId=`grad-${svgId}`;
+  svg.innerHTML=`
+    <defs><linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${opts.color||'#C8A84B'}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="${opts.color||'#C8A84B'}" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${gridLines}
+    <path class="chart-area" d="${areaD}" fill="url(#${gradId})"/>
+    <path class="chart-line" d="${lineD}" style="stroke:${opts.color||'#C8A84B'}"/>
+    ${dots}${labels}`;
+}
+
+function buildBalanceChart(txs, saldoAtual) {
+  const days=[];
+  for(let d=6;d>=0;d--){const date=new Date();date.setDate(date.getDate()-d);days.push({date,label:date.toLocaleDateString('pt-MZ',{weekday:'short'})});}
+  let running=saldoAtual; const points=[];
+  for(let i=days.length-1;i>=0;i--){
+    points.unshift({label:days[i].label,value:Math.max(running,0)});
+    const ds=new Date(days[i].date);ds.setHours(0,0,0,0);
+    const de=new Date(ds);de.setDate(de.getDate()+1);
+    txs.filter(t=>t.estado==='confirmado'||t.estado==='depositado').forEach(t=>{
+      const td=new Date(t.criadoEm);
+      if(td>=ds&&td<de){const credit=['deposito','credito','rendimento','comissao'].includes(t.tipo);running-=credit?t.valor:-t.valor;}
+    });
+  }
+  if(points.every(p=>p.value===0)) return days.map(d=>({label:d.label,value:saldoAtual*(0.7+Math.random()*0.3)}));
+  return points;
+}
+
+// ── LOAN SIMULATOR ────────────────────────────────────────────
+function updateLoanSimulator() {
+  const valor=parseFloat($('simLoanAmount')?.value)||0;
+  const meses=parseInt($('simLoanPrazo')?.value)||3;
+  const taxa=0.035;
+  if(!valor){$('simMensal').textContent='— MT';$('simTotal').textContent='— MT';$('simJuros').textContent='— MT';return;}
+  const mensal=valor*(taxa*Math.pow(1+taxa,meses))/(Math.pow(1+taxa,meses)-1);
+  const total=mensal*meses;
+  $('simMensal').textContent=`${fmtMT(mensal)} MT`;
+  $('simTotal').textContent=`${fmtMT(total)} MT`;
+  $('simJuros').textContent=`${fmtMT(total-valor)} MT`;
+}
+
+// ── CYCLE PROGRESS ────────────────────────────────────────────
+function setCycleProgress(diasRestantes) {
+  const pct=Math.max(0,Math.min(100,((15-diasRestantes)/15)*100));
+  const ring=$('cycleRing');
+  const circumference=2*Math.PI*50;
+  if(ring) ring.style.strokeDashoffset=circumference-(pct/100)*circumference;
+  if($('cycleDays')) $('cycleDays').textContent=diasRestantes;
+  if($('cyclePct')) $('cyclePct').textContent=`${Math.round(pct)}%`;
+  if($('cycleBar')) $('cycleBar').style.width=`${pct}%`;
+}
+
+function nivelProgress(nivel) {
+  const map={bronze:25,prata:50,ouro:75,diamante:100};
+  if($('nivelProgress')) $('nivelProgress').style.width=`${map[nivel]||25}%`;
+}
+
+// ── RIPPLE ────────────────────────────────────────────────────
+document.addEventListener('click', e => {
+  const btn=e.target.closest('.form-submit,.btn-primary,.btn-copy-emola,.dash-tab,.product-btn,.ripple-host');
+  if(!btn) return;
+  const rect=btn.getBoundingClientRect();
+  const ripple=document.createElement('span'); ripple.className='ripple';
+  const size=Math.max(rect.width,rect.height);
+  ripple.style.width=ripple.style.height=`${size}px`;
+  ripple.style.left=`${e.clientX-rect.left-size/2}px`;
+  ripple.style.top=`${e.clientY-rect.top-size/2}px`;
+  btn.appendChild(ripple); setTimeout(()=>ripple.remove(),600);
+});
+
+// ── NAV SCROLL ────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  $('navbar')?.classList.toggle('scrolled', window.scrollY>50);
+});
+
+// ── DASHBOARD LOAD ────────────────────────────────────────────
+async function loadDashboard() {
+  if (!STATE.user) return;
+  $('dashName').textContent = STATE.user.nome?.split(' ')[0] || '—';
+  $('dashDate').textContent = new Date().toLocaleDateString('pt-MZ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  let user, stats, txs=[], invs=[], invStats=null;
+  try {
+    [user, stats, txs, invs, invStats] = await Promise.all([
+      api('GET','/api/auth/perfil'),
+      api('GET','/api/depositos/estatisticas').catch(()=>null),
+      api('GET','/api/transacoes').catch(()=>[]),
+      api('GET','/api/investimentos/meus').catch(()=>[]),
+      api('GET','/api/investimentos/estatisticas').catch(()=>null)
+    ]);
+    STATE.user = {...STATE.user, ...user};
+  } catch (err) {
+    // Antes, uma falha aqui (sessão expirada, BD em baixo, rede lenta)
+    // fazia a função desistir em silêncio — as métricas ficavam presas
+    // nos "0"/"—" estáticos do HTML para sempre, sem o utilizador saber
+    // porquê nem ter forma de tentar de novo sem recarregar a página.
+    const list = $('txList');
+    if (list) {
+      list.innerHTML = `<li style="list-style:none;padding:1.5rem 0;text-align:center;color:var(--ivory-dim)">
+        Não foi possível carregar os seus dados.<br>
+        <button class="form-submit ripple-host" style="margin-top:0.75rem;max-width:220px" onclick="loadDashboard()">Tentar novamente</button>
+      </li>`;
+    }
+    showToast(`Erro ao carregar o painel: ${err.message}`);
+    return;
+  }
+
+  const patrimonio = user.saldoDisponivel + user.saldoInvestido;
+  const limite = (user.creditScore||0)*50;
+  const lucro = user.lucroAcumulado || invStats?.lucroTotal || 0;
+
+  animateCounter($('dashSaldo'), user.saldoDisponivel);
+  animateCounter($('dashInvestido'), user.saldoInvestido);
+  animateCounter($('dashLucro'), lucro);
+  animateCounter($('dashScore'), user.creditScore||0);
+
+  if($('dashNivelBadge')) $('dashNivelBadge').textContent=`◆ ${(user.nivel||'bronze').toUpperCase()}`;
+  if($('metricApy')) $('metricApy').textContent=invStats?.capitalTotal?`${((invStats.lucroTotal/invStats.capitalTotal)*100).toFixed(1)}% rendimento`:'— rendimento médio';
+  if($('metricLucroPct')) $('metricLucroPct').textContent=lucro>0?`+${fmtMT(lucro)} MT`:'+0% rendimento';
+  if($('metricLimite')) $('metricLimite').textContent=`Limite ${fmtMT(limite)} MT`;
+  if($('growthTotalDep')&&stats) $('growthTotalDep').textContent=`${fmtMT(stats.totalDepositado)} MT`;
+  if($('growthPatrimonio')) $('growthPatrimonio').textContent=`${fmtMT(patrimonio)} MT`;
+  if($('growthNivel')) $('growthNivel').textContent=(user.nivel||'bronze').toUpperCase();
+  nivelProgress(user.nivel);
+
+  renderTradingChart('chartBalance', buildBalanceChart(txs, patrimonio));
+  if(invStats?.evDiaria?.length) {
+    renderTradingChart('chartInvest', invStats.evDiaria.map(d=>({label:d.data.split('/')[0],value:d.lucro})),{color:'#22C55E'});
+  }
+
+  if($('invLucroTotal')) $('invLucroTotal').innerHTML=`${fmtMT(invStats?.lucroTotal||lucro)} <span>MT</span>`;
+  if($('invLucroChange')) $('invLucroChange').textContent=invStats?.capitalTotal?`Capital: ${fmtMT(invStats.capitalTotal)} MT`:'Rendimentos em curso';
+
+  const ativos=invs.filter(i=>i.estado==='ativo');
+  if(ativos.length){const minDias=Math.min(...ativos.map(i=>i.diasRestantes??15));setCycleProgress(minDias);}
+  else setCycleProgress(15);
+
+  if(stats){
+    $('depositStatsRow').style.display='grid';
+    $('statTotalDep').textContent=fmtMT(stats.totalDepositado);
+    $('statAprovados').textContent=stats.depositosAprovados;
+    $('statPendentes').textContent=stats.depositosPendentes;
+    $('statRejeitados').textContent=stats.depositosRejeitados;
+    if(stats.depositosAprovados>0){
+      $('loanCards')&&($('loanCards').style.opacity='1',$('loanCards').style.pointerEvents='auto');
+      $('btnLoan')&&($('btnLoan').style.opacity='1');
+      $('loanNotice')&&($('loanNotice').innerHTML=`<strong style="color:var(--success);display:block;margin-bottom:0.3rem;">Score de Crédito Ativo</strong>Depósito confirmado via e-Mola.`);
+    }
+  }
+
+  if($('creditLimitVal')) $('creditLimitVal').innerHTML=`${fmtMT(limite)} <span>MT</span>`;
+  if($('creditNotice')){
+    $('creditNotice').textContent=stats?.depositosAprovados>0?`Score ${user.creditScore} · Taxa 3.5% a.m. · Depósitos exclusivamente via e-Mola.`:'Efetue um depósito e-Mola confirmado para desbloquear o seu limite de crédito.';
+  }
+  if($('simLoanAmount')&&!$('simLoanAmount').value){
+    $('simLoanAmount').value=Math.min(limite,5000)||2000; updateLoanSimulator();
+  }
+
+  const list=$('txList');
+  if(list){
+    if(!txs.length){
+      list.innerHTML='<li style="color:rgba(246,244,239,0.45);font-size:0.84rem;padding:1rem 0;list-style:none">Nenhuma transação ainda.</li>';
+    } else {
+      const tipoLabel={deposito:'Depósito',levantamento:'Levantamento',investimento:'Investimento',credito:'Crédito',rendimento:'Rendimento',comissao:'Comissão'};
+      list.innerHTML=txs.slice(0,8).map(t=>{
+        const isCredit=['deposito','credito','rendimento','comissao'].includes(t.tipo);
+        return `<li class="tx-item">
+          <div class="tx-type">
+            <span class="tx-dot ${t.tipo}"></span>
+            <div><div style="font-size:0.84rem;color:var(--ivory)">${tipoLabel[t.tipo]||t.tipo}</div>
+            <div style="font-size:0.7rem;color:rgba(246,244,239,0.35);margin-top:2px">${fmtDate(t.criadoEm)}</div></div>
+          </div>
+          <div>
+            <div class="tx-amount ${isCredit?'credit':'debit'}">${isCredit?'+':'-'}${fmtMT(t.valor)} MT</div>
+            <div class="tx-status ${t.estado}">${estadoLabel(t.estado)}</div>
+          </div></li>`;
+      }).join('');
+    }
+  }
+
+  const el=$('investList');
+  if(el){
+    const agora=Date.now();
+    const ativosInv=invs.filter(i=>i.estado==='ativo');
+    if(!ativosInv.length){
+      el.innerHTML='<div class="glass-card invest-premium-card" style="padding:2rem;text-align:center;color:rgba(246,244,239,0.5);grid-column:1/-1">Nenhum investimento ativo. Aloque capital para começar a gerar rendimentos.</div>';
+    } else {
+      el.innerHTML=ativosInv.map(i=>{
+        const diasPassados=Math.floor((agora-new Date(i.alocadoEm))/86400000);
+        const emCarencia=diasPassados<15; const cicloPct=Math.min(100,(diasPassados/15)*100);
+        return `<div class="invest-premium-card glass-card">
+          <div class="invest-row">
+            <span class="invest-plan">${i.plano.toUpperCase()}
+              <span class="invest-badge ${emCarencia?'carencia':'ativo'}">${emCarencia?`${15-diasPassados}d carência`:'Ativo'}</span>
+            </span>
+            <span class="invest-apy">${i.taxaMensal}%</span>
+          </div>
+          <div class="invest-meta" style="margin:0.65rem 0">MT ${fmtMT(i.valor)} · Lucro est. ${fmtMT(i.lucroEstimado||0)} MT</div>
+          <div class="cycle-bar-label"><span>Ciclo de carência</span><span>${Math.round(cicloPct)}%</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${cicloPct}%"></div></div>
+          <div class="invest-meta" style="margin-top:0.45rem">Próximo ciclo: ${i.diasRestantes??'—'} dias</div>
+        </div>`;
+      }).join('');
+    }
+  }
+}
+
+// ── DASH ACTIONS ──────────────────────────────────────────────
+async function dashDeposit() {
+  const amount=parseFloat($('dashDepAmount').value);
+  const referencia=$('dashDepReferencia').value.trim();
+  const parceiro=$('dashDepParceiro').value.trim();
+  const fileInput=$('dashDepFile');
+  if(!amount||amount<200){showErr('dashDepErr','Mínimo 200 MT.');return;}
+  if(!referencia||referencia.length<3){showErr('dashDepErr','Indique a referência da transação.');return;}
+  if(!fileInput?.files?.length){showErr('dashDepErr','Anexe o comprovativo.');return;}
+  setLoading('btnDashDep',true,'A enviar...');
+  try {
+    const comprovativo=await readFileAsBase64(fileInput.files[0]);
+    const data=await api('POST','/api/depositos/enviar-comprovativo',{
+      valor:amount,referencia,codigoParceiro:parceiro||undefined,
+      comprovativo,nomeFicheiro:fileInput.files[0].name
+    });
+    showOk('dashDepOk',data.mensagem);
+    $('dashDepAmount').value='';$('dashDepReferencia').value='';$('dashDepParceiro').value='';
+    fileInput.value='';$('dashFileName').textContent='';$('dashFileZone').classList.remove('has-file');
+    showToast('Comprovativo enviado — depósito em análise.');
+    loadNotifications(); loadDashboard();
+  } catch(err){showErr('dashDepErr',err.message);}
+  finally{setLoading('btnDashDep',false,'Enviar Comprovativo');}
+}
+
+async function dashWithdraw() {
+  const valor=parseFloat($('dashWdAmount').value);
+  if(!valor||valor<=0){showErr('dashWdErr','Insira um valor válido.');return;}
+  setLoading('btnDashWd',true,'A processar...');
+  try {
+    const data=await api('POST','/api/levantamentos/pedir',{valor});
+    showOk('dashWdOk',data.mensagem);
+    $('dashWdAmount').value='';
+    $('dashSaldo')&&animateCounter($('dashSaldo'),data.saldoDisponivel);
+    showToast('Levantamento iniciado! Fundos na conta em 2 minutos.',6000);
+    setTimeout(()=>loadDashboard(),130000); loadDashboard();
+  } catch(err){showErr('dashWdErr',err.message);}
+  finally{setLoading('btnDashWd',false,'Solicitar Levantamento');}
+}
+
+async function dashInvest() {
+  const plano=$('dashInvPlan').value;
+  const valor=parseFloat($('dashInvAmount').value);
+  if(!valor||valor<=0){showErr('dashInvErr','Insira um valor válido.');return;}
+  setLoading('btnDashInv',true,'A alocar...');
+  try {
+    const data=await api('POST','/api/investimentos/alocar',{valor,plano});
+    showOk('dashInvOk',data.mensagem);
+    $('dashInvAmount').value='';
+    $('dashSaldo')&&animateCounter($('dashSaldo'),data.saldoDisponivel);
+    $('dashInvestido')&&animateCounter($('dashInvestido'),data.saldoInvestido);
+    showToast(`Capital alocado no Plano ${plano.toUpperCase()}!`);
+    loadDashboard();
+  } catch(err){showErr('dashInvErr',err.message);}
+  finally{setLoading('btnDashInv',false,'Alocar Capital');}
+}
+
+async function dashLoan() {
+  const valor=parseFloat($('dashLoanAmount').value);
+  const prazoMeses=parseInt($('dashLoanPrazo').value);
+  if(!valor||valor<=0){showErr('dashLoanErr','Insira um valor válido.');return;}
+  setLoading('btnDashLoan',true,'A verificar...');
+  try {
+    const data=await api('POST','/api/emprestimos/pedir',{valor,prazoMeses});
+    showOk('dashLoanOk',data.mensagem);
+    $('dashLoanAmount').value='';
+    $('dashSaldo')&&animateCounter($('dashSaldo'),data.saldoDisponivel);
+    showToast(`Empréstimo de MT ${fmtMT(valor)} aprovado!`);
+    loadDashboard();
+  } catch(err){showErr('dashLoanErr',err.message);}
+  finally{setLoading('btnDashLoan',false,'Pedir Empréstimo');}
+}
+
+// ── ADMIN ─────────────────────────────────────────────────────
+let _adminTab='users';
+function adminTab(tab) {
+  _adminTab=tab;
+  const tabs=['users','txs','deposits','parceiros','pagamentos'];
+  document.querySelectorAll('.admin-tab').forEach((t,i)=>{
+    t.classList.toggle('active',tabs[i]===tab);
+  });
+  if(tab==='users') loadAdminUsers();
+  else if(tab==='txs') loadAdminTxs();
+  else if(tab==='deposits') loadAdminDeposits();
+  else if(tab==='parceiros') loadAdminParceiros();
+  else if(tab==='pagamentos') loadAdminPagamentos();
+}
+
+async function loadAdminUsers() {
+  $('adminContent').innerHTML='<div style="color:var(--ivory-dim);padding:2rem 0;">A carregar...</div>';
+  try {
+    const users=await api('GET','/api/admin/utilizadores');
+    $('adminContent').innerHTML=`
+      <table class="admin-table">
+        <thead><tr><th>Nome</th><th>Email</th><th>Saldo</th><th>Score</th><th>KYC</th><th>Role</th><th>Ações</th></tr></thead>
+        <tbody>${users.map(u=>`
+          <tr>
+            <td>${u.nome}</td><td>${u.email}</td>
+            <td>MT ${fmtMT(u.saldoDisponivel)}</td><td>${u.creditScore}</td>
+            <td>${u.kycAprovado?'<span style="color:var(--success)">Aprovado</span>':`<button class="btn-approve" onclick="adminKyc('${u._id}')">Aprovar</button>`}</td>
+            <td style="text-transform:uppercase;font-size:0.76rem;letter-spacing:0.06em">${u.role}</td>
+            <td><button class="btn-approve" style="border-color:var(--danger);color:var(--danger)" onclick="adminRemoveUser('${u._id}','${u.nome.replace(/'/g,"\\'")}')">Remover</button></td>
+          </tr>`).join('')}</tbody>
+      </table>`;
+  } catch(err){$('adminContent').innerHTML=`<div style="color:var(--danger)">${err.message}</div>`;}
+}
+
+async function loadAdminTxs() {
+  $('adminContent').innerHTML='<div style="color:var(--ivory-dim);padding:2rem 0;">A carregar...</div>';
+  try {
+    const txs=await api('GET','/api/admin/transacoes');
+    $('adminContent').innerHTML=`
+      <table class="admin-table">
+        <thead><tr><th>Utilizador</th><th>Tipo</th><th>Valor</th><th>Estado</th><th>Data</th><th>Ação</th></tr></thead>
+        <tbody>${txs.map(t=>`
+          <tr>
+            <td>${t.userId?.nome||'—'}</td><td style="text-transform:capitalize">${t.tipo}</td>
+            <td>MT ${fmtMT(t.valor)}</td><td class="tx-status ${t.estado}">${estadoLabel(t.estado)}</td>
+            <td>${fmtDate(t.criadoEm)}</td>
+            <td>${t.tipo==='levantamento'&&t.estado==='a_caminho'?`<button class="btn-approve" onclick="adminApprove('${t._id}')">Aprovar</button>`:'—'}</td>
+          </tr>`).join('')}</tbody>
+      </table>`;
+  } catch(err){$('adminContent').innerHTML=`<div style="color:var(--danger)">${err.message}</div>`;}
+}
+
+async function adminApprove(id) {
+  try { await api('POST',`/api/admin/levantamentos/aprovar/${id}`); showToast('Levantamento aprovado.'); loadAdminTxs(); }
+  catch(err){showToast(`Erro: ${err.message}`);}
+}
+
+async function adminKyc(userId) {
+  try { await api('POST',`/api/admin/kyc/aprovar/${userId}`); showToast('KYC aprovado.'); loadAdminUsers(); }
+  catch(err){showToast(`Erro: ${err.message}`);}
+}
+
+// Remoção é destrutiva e irreversível — exige confirmação explícita
+// do administrador antes de chamar a API, com o nome do utilizador
+// visível no prompt para evitar remover a conta errada por engano.
+async function adminRemoveUser(userId, nome) {
+  if (!confirm(`Remover permanentemente "${nome}"? Esta ação não pode ser desfeita.`)) return;
+  try { await api('DELETE',`/api/admin/utilizadores/${userId}`); showToast('Utilizador removido.'); loadAdminUsers(); }
+  catch(err){showToast(`Erro: ${err.message}`);}
+}
+
+async function loadAdminDeposits() {
+  $('adminContent').innerHTML='<div style="color:var(--ivory-dim);padding:2rem 0;">A carregar...</div>';
+  try {
+    const depositos=await api('GET','/api/admin/depositos?estado=pendente');
+    if(!depositos.length){$('adminContent').innerHTML='<div style="color:var(--ivory-dim);padding:2rem 0;">Nenhum depósito pendente.</div>';return;}
+    $('adminContent').innerHTML=`
+      <table class="admin-table">
+        <thead><tr><th>Utilizador</th><th>Valor</th><th>Referência</th><th>Parceiro</th><th>Comprovativo</th><th>Data</th><th>Ações</th></tr></thead>
+        <tbody>${depositos.map(d=>`
+          <tr>
+            <td>${d.userId?.nome||'—'}<br><span style="font-size:0.7rem;opacity:0.45">${d.userId?.email||''}</span></td>
+            <td>MT ${fmtMT(d.valor)}</td><td>${d.referencia||'—'}</td>
+            <td>${d.codigoComissionista||'—'}</td>
+            <td>${d.comprovativoBase64?`<a href="${d.comprovativoBase64}" target="_blank" style="color:var(--gold)">Ver</a>`:'—'}</td>
+            <td>${fmtDate(d.criadoEm)}</td>
+            <td style="white-space:nowrap">
+              <button class="btn-approve" onclick="adminApproveDeposit('${d._id}')">Aprovar</button>
+              <button class="btn-approve" style="border-color:var(--danger);color:var(--danger);margin-left:0.4rem" onclick="adminRejectDeposit('${d._id}')">Rejeitar</button>
+            </td>
+          </tr>`).join('')}</tbody>
+      </table>`;
+  } catch(err){$('adminContent').innerHTML=`<div style="color:var(--danger)">${err.message}</div>`;}
+}
+
+async function adminApproveDeposit(id) {
+  try { await api('POST',`/api/admin/depositos/aprovar/${id}`); showToast('Depósito aprovado.'); loadAdminDeposits(); }
+  catch(err){showToast(`Erro: ${err.message}`);}
+}
+
+async function adminRejectDeposit(id) {
+  const motivo=prompt('Motivo da rejeição (opcional):');
+  if(motivo===null) return;
+  try { await api('POST',`/api/admin/depositos/rejeitar/${id}`,{motivo:motivo||undefined}); showToast('Depósito rejeitado.'); loadAdminDeposits(); }
+  catch(err){showToast(`Erro: ${err.message}`);}
+}
+
+// ── PROGRAMA DE PARCEIROS ─────────────────────────────────────
+// O id do contentor é parametrizável porque este painel é usado em
+// dois sítios: a aba "Parceiros" do dashboard (dashParceirosContent —
+// o caminho normal, com sessão) e a página autónoma page-parceiros
+// (parceirosContent — mantida só por compatibilidade com links antigos).
+async function renderParceirosInto(containerId) {
+  const el = $(containerId);
+  if (!el) return;
+  el.innerHTML = '<div style="color:var(--ivory-dim);padding:3rem;text-align:center;">A carregar...</div>';
+  if (!STATE.token) {
+    el.innerHTML = `<div class="parceiros-page"><div class="parceiros-hero"><h1>Programa de <em>Parceiros</em></h1><p>Inicie sessão para aceder ao programa de parceiros ANURA.</p></div></div>`;
+    return;
+  }
+  try {
+    const data = await api('GET', '/api/parceiros/dashboard');
+    renderParceiroDashboard(data, containerId);
+  } catch(err) {
+    // Status 404 nesta rota significa especificamente "ainda não é
+    // parceiro" (ver server.js) — usar o código de estado em vez de
+    // procurar a palavra "parceiro" na mensagem de erro, que é frágil
+    // e desalinha-se silenciosamente se a mensagem do backend mudar.
+    if (err.status === 404) {
+      renderParceiroAdesao(containerId);
+    } else {
+      el.innerHTML = `<div class="parceiros-page"><div class="parceiros-hero"><h1>Programa de <em>Parceiros</em></h1><p style="color:var(--danger)">${err.message}</p></div></div>`;
+    }
+  }
+}
+
+// Ponto de entrada usado pela aba "Parceiros" do dashboard (o único
+// caminho real e acessível a partir da navegação principal).
+function loadDashParceiros() { renderParceirosInto('dashParceirosContent'); }
+
+// Mantida para a página autónoma /page-parceiros, caso algo ainda
+// aponte para lá diretamente.
+function loadParceirosPage() { renderParceirosInto('parceirosContent'); }
+
+function renderParceiroAdesao(containerId = 'dashParceirosContent') {
+  $(containerId).innerHTML = `
+  <div class="parceiros-page">
+    <div class="parceiros-hero">
+      <h1>Programa de <em>Parceiros</em></h1>
+      <p>Partilhe o seu código único e ganhe recompensas por cada depósito confirmado.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2.5rem;">
+      ${[{t:20,r:'1.500'},{t:50,r:'3.000'},{t:100,r:'5.000'},{t:150,r:'7.500'},{t:200,r:'10.000'},{t:300,r:'15.000'}].map((m,i)=>`
+      <div class="partner-card">
+        <div class="partner-card-label">Missão ${i+1}</div>
+        <div class="partner-card-value small">${m.t} depósitos</div>
+        <div style="font-size:0.7rem;color:var(--ivory-dim);margin:0.25rem 0">→</div>
+        <div class="partner-card-value">MT ${m.r}</div>
+      </div>`).join('')}
+    </div>
+    <div class="join-form">
+      <h3>Aderir ao Programa</h3>
+      <p>Preencha o seu BI para receber o seu código exclusivo de parceiro.</p>
+      <div id="parceiroAdesaoErr" class="form-error"></div>
+      <div id="parceiroAdesaoOk" class="form-success"></div>
+      <div class="form-group">
+        <label class="form-label">Número de BI</label>
+        <input type="text" class="form-input" id="parceiroBI" placeholder="Ex: 123456789B123M">
+      </div>
+      <button class="form-submit ripple-host" id="btnAderir" onclick="doAderir('${containerId}')">Aderir ao Programa</button>
+    </div>
+  </div>`;
+}
+
+function renderParceiroDashboard(data, containerId = 'dashParceirosContent') {
+  const p = data.partner;
+  const deps = data.depositos || [];
+  const progressWidth = Math.min(100, p.progresso);
+  const canRequest = p.missaoConcluida;
+
+  $(containerId).innerHTML = `
+  <div class="parceiros-page">
+    <div class="parceiros-hero">
+      <h1>Programa de <em>Parceiros</em></h1>
+      <p>O seu painel de missões e recompensas em tempo real.</p>
+    </div>
+
+    <div class="partner-code-box">
+      <div>
+        <div style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:0.3rem">O seu código</div>
+        <div class="partner-code-display" id="partnerCodeDisplay">${p.codigo}</div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button class="partner-code-copy" onclick="copyPartnerCode('${p.codigo}')">📋 Copiar</button>
+        <div style="font-size:0.7rem;color:var(--ivory-dim);align-self:center">BI: ${p.bi} · Desde ${fmtDate(p.dataCriacao)}</div>
+      </div>
+    </div>
+
+    <div class="partner-cards">
+      <div class="partner-card">
+        <div class="partner-card-label">Total Depósitos</div>
+        <div class="partner-card-value">${p.totalDepositosConfirmados}</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-card-label">Missão Atual</div>
+        <div class="partner-card-value">${p.missaoAtual}</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-card-label">Recompensa Atual</div>
+        <div class="partner-card-value">MT ${fmtMT(p.recompensaMissao)}</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-card-label">Próxima Recompensa</div>
+        <div class="partner-card-value">MT ${fmtMT(p.proximaRecompensa)}</div>
+      </div>
+    </div>
+
+    <div class="mission-box">
+      <div class="mission-header">
+        <div class="mission-title">Missão ${p.missaoAtual} — ${p.metaMissao} depósitos confirmados</div>
+        <div class="mission-badge ${canRequest?'done':''}">
+          ${canRequest ? '✓ Concluída' : `${p.depositosNaMissao}/${p.metaMissao}`}
+        </div>
+      </div>
+      <div class="mission-progress-bar">
+        <div class="mission-progress-fill" style="width:${progressWidth}%"></div>
+      </div>
+      <div class="mission-info">
+        <span>${canRequest ? 'Missão completa! Solicite o pagamento.' : `Faltam <strong>${p.faltam} depósitos</strong> para receber MT ${fmtMT(p.recompensaMissao)}`}</span>
+        <span>${Math.round(progressWidth)}%</span>
+      </div>
+      <div style="margin-top:1.25rem">
+        <div id="parceiroPayErr" class="form-error"></div>
+        <div id="parceiroPayOk" class="form-success"></div>
+        <button class="form-submit ripple-host" id="btnSolicitarPag" onclick="solicitarPagamento('${containerId}')" ${canRequest?'':'disabled'} style="${canRequest?'':'opacity:0.4;cursor:not-allowed'} margin-top:0">
+          ${canRequest ? '💰 Solicitar Pagamento' : `🔒 Bloqueado — Faltam ${p.faltam} depósitos`}
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1.5rem">
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:0.9rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:1rem">Todas as Missões</h3>
+      <div class="missions-list">
+        ${[{t:20,r:1500},{t:50,r:3000},{t:100,r:5000},{t:150,r:7500},{t:200,r:10000},{t:300,r:15000}].map((m,i)=>{
+          const done = (p.missaoAtual - 1) > i;
+          const current = (p.missaoAtual - 1) === i;
+          return `<div class="missions-list-item">
+            <span class="m-num">Missão ${i+1}</span>
+            <span class="m-target">${m.t} depósitos</span>
+            <span class="m-reward">MT ${fmtMT(m.r)}</span>
+            <span class="m-status ${done?'done':current?'active':'pending'}">${done?'✓ Paga':current?'Em curso':'—'}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:0.9rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:1rem">Histórico de Depósitos Contabilizados</h3>
+      ${deps.length ? `
+      <table class="dep-history-table">
+        <thead><tr><th>Valor</th><th>Referência</th><th>Estado</th><th>Data</th></tr></thead>
+        <tbody>${deps.map(d=>`<tr>
+          <td>MT ${fmtMT(d.valor)}</td>
+          <td>${d.referencia||'—'}</td>
+          <td class="tx-status ${d.estado}">${estadoLabel(d.estado)}</td>
+          <td>${fmtDate(d.data)}</td>
+        </tr>`).join('')}</tbody>
+      </table>` : '<div style="color:var(--ivory-dim);font-size:0.85rem;padding:1rem 0">Ainda não há depósitos contabilizados.</div>'}
+    </div>
+  </div>`;
+}
+
+async function doAderir(containerId = 'dashParceirosContent') {
+  const bi = $('parceiroBI')?.value.trim();
+  if (!bi || bi.length < 5) { showErr('parceiroAdesaoErr', 'Insira um número de BI válido.'); return; }
+  setLoading('btnAderir', true, 'A processar...');
+  try {
+    const data = await api('POST', '/api/parceiros/aderir', { bi });
+    showOk('parceiroAdesaoOk', `Parceiro registado! Código: ${data.partner.codigo}`);
+    showToast(`Bem-vindo ao programa! Código: <strong>${data.partner.codigo}</strong>`);
+    setTimeout(() => renderParceirosInto(containerId), 1500);
+  } catch(err) { showErr('parceiroAdesaoErr', err.message); }
+  finally { setLoading('btnAderir', false, 'Aderir ao Programa'); }
+}
+
+async function solicitarPagamento(containerId = 'dashParceirosContent') {
+  setLoading('btnSolicitarPag', true, 'A enviar...');
+  try {
+    await api('POST', '/api/parceiros/solicitar-pagamento');
+    showOk('parceiroPayOk', 'Pedido enviado! O administrador irá processar em breve.');
+    showToast('Pedido de pagamento enviado com sucesso.');
+    setTimeout(() => renderParceirosInto(containerId), 2000);
+  } catch(err) { showErr('parceiroPayErr', err.message); }
+  finally { setLoading('btnSolicitarPag', false, '💰 Solicitar Pagamento'); }
+}
+
+function copyPartnerCode(code) {
+  navigator.clipboard.writeText(code).then(()=>showToast(`Código <strong>${code}</strong> copiado!`)).catch(()=>showToast(`Código: ${code}`));
+}
+
+// ── PERFIL ────────────────────────────────────────────────────
+// Antes, esta aba ficava sempre com os campos estáticos do HTML
+// ("—", inputs vazios) porque nada a populava ao abrir, e o botão
+// "Guardar Alterações" chamava uma função saveProfile() que nem
+// chegava a existir no código.
+function loadProfileTab() {
+  const user = STATE.user;
+  if (!user) return;
+  if ($('profileNome'))      $('profileNome').value = user.nome || '';
+  if ($('profileTelefone'))  $('profileTelefone').value = user.telefone || '';
+  if ($('profileEmail'))     $('profileEmail').value = user.email || '';
+  if ($('profileNameDisplay'))  $('profileNameDisplay').textContent = user.nome || '—';
+  if ($('profileEmailDisplay')) $('profileEmailDisplay').textContent = user.email || '—';
+  if (user.foto && $('profileAvatarImg')) {
+    $('profileAvatarImg').src = user.foto;
+    $('profileAvatarImg').style.display = 'block';
+    if ($('profileAvatarPlaceholder')) $('profileAvatarPlaceholder').style.display = 'none';
+  }
+}
+
+async function saveProfile() {
+  const nome     = $('profileNome')?.value.trim();
+  const telefone = $('profileTelefone')?.value.trim();
+  if (!nome || !telefone) { showErr('profileErr', 'Nome e telefone são obrigatórios.'); return; }
+  setLoading('btnSaveProfile', true, 'A guardar...');
+  try {
+    const data = await api('PUT', '/api/auth/perfil', { nome, telefone });
+    STATE.user = { ...STATE.user, ...data.user };
+    if ($('profileNameDisplay')) $('profileNameDisplay').textContent = data.user.nome;
+    $('dashName') && ($('dashName').textContent = data.user.nome?.split(' ')[0] || '—');
+    updateNav();
+    showOk('profileOk', 'Perfil atualizado com sucesso.');
+    showToast('Perfil atualizado.');
+  } catch(err) { showErr('profileErr', err.message); }
+  finally { setLoading('btnSaveProfile', false, 'Guardar Alterações'); }
+}
+
+function onProfilePhotoSelect() {
+  const input = $('profilePhotoInput');
+  const file = input?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    if ($('profileAvatarImg')) {
+      $('profileAvatarImg').src = reader.result;
+      $('profileAvatarImg').style.display = 'block';
+    }
+    if ($('profileAvatarPlaceholder')) $('profileAvatarPlaceholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── ADMIN PARCEIROS ───────────────────────────────────────────
+async function loadAdminParceiros() {
+  $('adminContent').innerHTML='<div style="color:var(--ivory-dim);padding:2rem 0;">A carregar...</div>';
+  try {
+    const parceiros = await api('GET','/api/admin/parceiros');
+    if(!parceiros.length){$('adminContent').innerHTML='<div style="color:var(--ivory-dim);padding:2rem 0;">Sem parceiros registados.</div>';return;}
+    $('adminContent').innerHTML=`
+      <table class="admin-table">
+        <thead><tr><th>Parceiro</th><th>BI</th><th>Código</th><th>Missão</th><th>Progresso</th><th>Recompensa</th><th>Estado</th></tr></thead>
+        <tbody>${parceiros.map(p=>`
+          <tr>
+            <td>${p.userId?.nome||'—'}<br><span style="font-size:0.7rem;opacity:0.45">${p.userId?.email||''}</span></td>
+            <td>${p.bi}</td>
+            <td style="font-family:monospace;color:var(--gold)">${p.partnerCode}</td>
+            <td>Missão ${p.currentMissionIndex+1}</td>
+            <td>
+              <div style="font-size:0.78rem;margin-bottom:0.3rem">${p.currentMissionDeposits}/${p.target}</div>
+              <div style="height:4px;background:rgba(246,244,239,0.06);border-radius:2px;width:100px">
+                <div style="height:100%;border-radius:2px;background:var(--gold);width:${Math.min(100,p.progresso).toFixed(0)}%"></div>
+              </div>
+            </td>
+            <td>MT ${fmtMT(p.reward)}</td>
+            <td>${p.missionCompleted?'<span style="color:var(--success)">✓ Concluída</span>':'<span style="color:var(--ivory-dim)">Em curso</span>'}</td>
+          </tr>`).join('')}</tbody>
+      </table>`;
+  } catch(err){$('adminContent').innerHTML=`<div style="color:var(--danger)">${err.message}</div>`;}
+}
+
+async function loadAdminPagamentos() {
+  $('adminContent').innerHTML='<div style="color:var(--ivory-dim);padding:2rem 0;">A carregar...</div>';
+  try {
+    const pagamentos = await api('GET','/api/admin/parceiros/pagamentos?status=pending');
+    const todos = await api('GET','/api/admin/parceiros/pagamentos?status=todos');
+    $('adminContent').innerHTML=`
+      <div style="margin-bottom:1rem;font-size:0.8rem;color:var(--ivory-dim)">
+        ${pagamentos.length} pedido(s) pendente(s) de ${todos.length} total
+      </div>
+      ${todos.length?`
+      <table class="admin-table">
+        <thead><tr><th>Parceiro</th><th>Missão</th><th>Valor</th><th>Estado</th><th>Data</th><th>Ações</th></tr></thead>
+        <tbody>${todos.map(p=>`
+          <tr>
+            <td>${p.userId?.nome||'—'}<br><span style="font-size:0.7rem;opacity:0.45">${p.partnerId?.partnerCode||''}</span></td>
+            <td>Missão ${(p.missionIndex||0)+1}</td>
+            <td style="color:var(--gold);font-weight:600">MT ${fmtMT(p.amount)}</td>
+            <td>${p.status==='pending'?'<span style="color:var(--gold)">Pendente</span>':p.status==='approved'?'<span style="color:var(--success)">Aprovado</span>':'<span style="color:var(--danger)">Rejeitado</span>'}</td>
+            <td>${fmtDate(p.createdAt)}</td>
+            <td style="white-space:nowrap">${p.status==='pending'?`
+              <button class="btn-approve" onclick="adminApprovePagamento('${p._id}')">Aprovar</button>
+              <button class="btn-approve" style="border-color:var(--danger);color:var(--danger);margin-left:0.4rem" onclick="adminRejectPagamento('${p._id}')">Rejeitar</button>`:'—'}
+            </td>
+          </tr>`).join('')}</tbody>
+      </table>`:'<div style="color:var(--ivory-dim);padding:2rem 0;">Sem pedidos de pagamento.</div>'}`;
+  } catch(err){$('adminContent').innerHTML=`<div style="color:var(--danger)">${err.message}</div>`;}
+}
+
+async function adminApprovePagamento(id) {
+  if(!confirm('Aprovar este pagamento e creditar ao parceiro?')) return;
+  try { await api('POST',`/api/admin/parceiros/pagamentos/aprovar/${id}`); showToast('Pagamento aprovado e recompensa creditada.'); loadAdminPagamentos(); }
+  catch(err){showToast(`Erro: ${err.message}`);}
+}
+
+async function adminRejectPagamento(id) {
+  const motivo = prompt('Motivo da rejeição (opcional):');
+  if(motivo===null) return;
+  try { await api('POST',`/api/admin/parceiros/pagamentos/rejeitar/${id}`,{motivo:motivo||undefined}); showToast('Pagamento rejeitado.'); loadAdminPagamentos(); }
+  catch(err){showToast(`Erro: ${err.message}`);}
+}
+
+// ── KEYBOARD ──────────────────────────────────────────────────
+$('loginPass').addEventListener('keydown', e=>{if(e.key==='Enter') doLogin();});
+$('regPass').addEventListener('keydown', e=>{if(e.key==='Enter') doRegister();});
+
+// ── SCROLL FADE-IN ────────────────────────────────────────────
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+// ── THEME ───────────────────────────────────────────────────
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const next = isLight ? 'dark' : 'light';
+  if (next === 'light') document.documentElement.setAttribute('data-theme','light');
+  else document.documentElement.removeAttribute('data-theme');
+  localStorage.setItem('anura_theme', next);
+}
+if (window.matchMedia) {
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+    if (localStorage.getItem('anura_theme')) return; // respect manual choice
+    if (e.matches) document.documentElement.setAttribute('data-theme','light');
+    else document.documentElement.removeAttribute('data-theme');
+  });
+}
+
+// ── BACK BUTTON PROTECTION ─────────────────────────────────────
+// Push a history entry so back-button doesn't escape the SPA
+history.pushState({ page: 'app' }, '', window.location.pathname);
+window.addEventListener('popstate', function(e) {
+  // If authenticated, intercept back and stay in the app
+  if (STATE.user) {
+    history.pushState({ page: 'app' }, '', window.location.pathname);
+    // Optionally go to dashboard if they're already on landing somehow
+    const activePage = document.querySelector('.page.active');
+    if (!activePage || activePage.id === 'page-landing') {
+      goTo(STATE.user.role === 'admin' ? 'admin' : 'dashboard');
+    }
+  }
+});
+
+// ── INIT ──────────────────────────────────────────────────────
+(async function init() {
+  initSplash();
+  if(STATE.token){
+    try {
+      const user=await api('GET','/api/auth/perfil');
+      STATE.user=user; updateNav(); loadNotifications();
+      try {
+        const [stats,prof]=await Promise.all([api('GET','/api/depositos/estatisticas'),api('GET','/api/auth/perfil')]);
+        if(stats.depositosAprovados>0){
+          const lim=(prof.creditScore||0)*50;
+          if($('loanCards')){$('loanCards').style.opacity='1';$('loanCards').style.pointerEvents='auto';}
+          if($('btnLoan')) $('btnLoan').style.opacity='1';
+          if($('loanLimitLanding')) $('loanLimitLanding').innerHTML=`${fmtMT(lim||5000)} <span>MT</span>`;
+          if($('loanScoreDisp')) $('loanScoreDisp').textContent=`Score ${prof.creditScore||0}`;
+          if($('loanNotice')) $('loanNotice').innerHTML=`<strong style="color:var(--success);display:block;margin-bottom:0.3rem;">Score de Crédito Ativo</strong>Depósito e-Mola confirmado.`;
+        }
+      } catch {}
+
+      // Utilizador autenticado: a Visão Geral é sempre o ponto de
+      // entrada, e os dados são sempre carregados — antes isto só
+      // acontecia se a página ativa fosse a landing, por isso um
+      // refresh já dentro do dashboard ficava com os "0"/"—" estáticos
+      // do HTML em vez dos dados reais, até o utilizador clicar
+      // manualmente noutro separador e voltar.
+      const targetPage = STATE.user.role === 'admin' ? 'admin' : 'dashboard';
+      const activePage = document.querySelector('.page.active');
+      if (!activePage || activePage.id !== `page-${targetPage}`) {
+        goTo(targetPage);
+      } else {
+        resetDashboardToOverview();
+        if (targetPage === 'dashboard') loadDashboard();
+        else loadAdminUsers();
+      }
+    } catch(err) {
+      STATE.token=null; localStorage.removeItem('anura_token');
+      // If it's a network/DB error (not just an invalid token), show error UI
+      const isNetworkErr = err.message === MSG_SEM_LIGACAO || err.message === MSG_DEMORA || err.message === MSG_ERRO_GENERICO;
+      if (isNetworkErr) {
+        showConnectionError();
+        hideSplash();
+        return;
+      }
+    }
+  }
+  updateNav();
+  hideSplash();
+})();
+</script>
+</body>
+</html>
